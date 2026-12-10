@@ -28,6 +28,16 @@ describe('ContactForm', () => {
     expect(screen.getByLabelText(/email address/i)).toHaveAttribute('aria-invalid', 'true');
   });
 
+  it('announces field errors and moves focus to the first invalid field', async () => {
+    mockFetch(400, { errors: { subject: 'Subject is too short.', email: 'Please enter a valid email address.' } });
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    await fillValid(user);
+    await user.click(screen.getByRole('button', { name: /send message/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent(/please correct 2 fields/i);
+    expect(screen.getByLabelText(/email address/i)).toHaveFocus();
+  });
+
   it('keeps input and shows fallback email on server error', async () => {
     mockFetch(503, { error: 'The contact form is not available right now.' });
     const user = userEvent.setup();

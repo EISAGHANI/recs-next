@@ -1,13 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
 import { COMPANY } from '@/content';
 import type { ContactErrors, ContactMessage } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 
 type FieldName = keyof ContactMessage;
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid';
 
 const EMPTY = { name: '', email: '', phone: '', subject: '', message: '', website: '' };
 
@@ -36,6 +36,16 @@ export default function ContactForm() {
   const [formData, setFormData] = useState(EMPTY);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorCount = FIELDS.filter((f) => errors[f.name]).length;
+
+  // After the server rejects fields, move focus to the first one so keyboard and
+  // screen-reader users land where the problem is.
+  useEffect(() => {
+    if (status !== 'invalid') return;
+    const first = FIELDS.find((f) => errors[f.name]);
+    if (first) formRef.current?.querySelector<HTMLElement>(`#${first.name}`)?.focus();
+  }, [status, errors]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,7 +68,7 @@ export default function ContactForm() {
       if (response.status === 400) {
         const data = (await response.json().catch(() => ({}))) as { errors?: ContactErrors };
         setErrors(data.errors ?? {});
-        setStatus('idle');
+        setStatus('invalid');
         return;
       }
 
@@ -71,12 +81,12 @@ export default function ContactForm() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status === 'success' || status === 'error') setStatus('idle');
+    if (status !== 'idle' && status !== 'sending') setStatus('idle');
     if (errors[name as FieldName]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {FIELDS.map((field) => {
           const error = errors[field.name];
@@ -147,6 +157,11 @@ export default function ContactForm() {
         {status === 'success' && (
           <p className="text-green-700 font-semibold">
             Message sent successfully! We&apos;ll get back to you soon.
+          </p>
+        )}
+        {status === 'invalid' && errorCount > 0 && (
+          <p className="text-red-600 font-semibold">
+            Please correct {errorCount} {errorCount === 1 ? 'field' : 'fields'} highlighted above.
           </p>
         )}
         {status === 'error' && (
