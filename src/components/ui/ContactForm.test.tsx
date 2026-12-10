@@ -44,8 +44,8 @@ describe('ContactForm', () => {
     render(<ContactForm />);
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: /send message/i }));
-    const link = await screen.findByRole('link', { name: 'info@RECSr.com' });
-    expect(link).toHaveAttribute('href', 'mailto:info@RECSr.com');
+    const link = await screen.findByRole('link', { name: 'info@recs.network' });
+    expect(link).toHaveAttribute('href', 'mailto:info@recs.network');
     expect(screen.getByLabelText(/full name/i)).toHaveValue('Jane Banda');
     expect(screen.queryByText(/sent successfully/i)).not.toBeInTheDocument();
   });
@@ -56,7 +56,7 @@ describe('ContactForm', () => {
     render(<ContactForm />);
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: /send message/i }));
-    expect(await screen.findByRole('link', { name: 'info@RECSr.com' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'info@recs.network' })).toBeInTheDocument();
   });
 
   it('clears form and shows persistent success message on 200', async () => {

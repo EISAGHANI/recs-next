@@ -14,26 +14,32 @@ describe('seo', () => {
       title: 'Services',
       description: 'What we do',
       url: `${SITE_URL}/services`,
-      siteName: 'RECS Research',
+      siteName: 'RECS',
       type: 'website',
     });
   });
 
-  it('organizationJsonLd lists all four countries', () => {
+  it('organizationJsonLd describes RECS with both offices and phones', () => {
     const ld = organizationJsonLd();
     expect(ld['@type']).toBe('Organization');
+    expect(ld.name).toBe('Research Evaluation and Consultancy Services');
+    expect(ld.alternateName).toBe('RECS');
     expect(ld.url).toBe(SITE_URL);
-    expect(ld.areaServed).toEqual(['Zambia', 'Kenya', 'Rwanda', 'Zimbabwe']);
-    expect(ld.address).toMatchObject({ addressLocality: 'Lusaka', addressCountry: 'ZM' });
+    expect(ld.email).toBe('info@recs.network');
+    expect(ld.telephone).toEqual(['+92 345 5002237', '+92 305 5502674']);
+    expect(ld.address).toEqual([
+      expect.objectContaining({ addressLocality: 'Islamabad', addressCountry: 'PK' }),
+      expect.objectContaining({ addressLocality: 'Nairobi', addressCountry: 'KE' }),
+    ]);
   });
 
   describe('resolveSiteUrl', () => {
     it('uses NEXT_PUBLIC_SITE_URL without trailing slash', () => {
-      expect(resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://recsr.com/' })).toBe('https://recsr.com');
+      expect(resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://recs.network/' })).toBe('https://recs.network');
     });
 
     it('falls back to the Vercel production domain', () => {
-      expect(resolveSiteUrl({ NODE_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'recsr.com' })).toBe('https://recsr.com');
+      expect(resolveSiteUrl({ NODE_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'recs.network' })).toBe('https://recs.network');
     });
 
     it('uses localhost outside production', () => {
@@ -47,7 +53,7 @@ describe('seo', () => {
     });
 
     it('rejects a value that is not an absolute http(s) URL', () => {
-      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'recsr.com' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'recs.network' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
     });
   });
 });

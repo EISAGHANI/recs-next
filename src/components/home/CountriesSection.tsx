@@ -1,27 +1,32 @@
 import Link from 'next/link';
+import { MapPin } from 'lucide-react';
 import { COUNTRIES } from '@/content';
 
 export default function CountriesSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="bg-gray-50 py-20">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="mb-16 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Countries</p>
-          <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Where We Work</h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-600">Making a difference across East and Southern Africa.</p>
+        <div className="mb-12 text-center">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Where we work</p>
+          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">Two offices, one team</h2>
         </div>
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {COUNTRIES.map((country) => (
-            <li key={country.slug}>
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {COUNTRIES.map((c) => (
+            <li key={c.slug}>
               <Link
-                href={`/countries/${country.slug}`}
-                className="group block h-full rounded-xl border border-gray-200 bg-gray-50 p-6 text-center transition hover:border-primary-500 hover:shadow-md"
+                href={`/countries/${c.slug}`}
+                className="group flex h-full gap-5 rounded-xl bg-white p-8 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md"
               >
-                <span className="mb-4 block text-5xl" aria-hidden="true">
-                  {country.flag}
+                <span className="text-5xl" aria-hidden="true">
+                  {c.flag}
                 </span>
-                <h3 className="mb-2 text-xl font-bold text-gray-900 group-hover:text-primary-600">{country.name}</h3>
-                <p className="text-sm text-gray-600">{country.summary}</p>
+                <span>
+                  <span className="block text-2xl font-bold text-gray-900 group-hover:text-primary-700">{c.name}</span>
+                  <span className="mt-2 flex items-start gap-2 text-gray-600">
+                    <MapPin size={18} className="mt-1 shrink-0 text-primary-600" aria-hidden="true" />
+                    {c.office.address}
+                  </span>
+                </span>
               </Link>
             </li>
           ))}

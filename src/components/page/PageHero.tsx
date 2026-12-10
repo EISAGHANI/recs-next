@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { ImageRef } from '@/content/types';
+import type { ImageRef } from '@/components/page/CardGrid';
 
 interface PageHeroProps {
   eyebrow?: string;

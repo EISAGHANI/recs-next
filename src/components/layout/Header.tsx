@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -18,9 +19,12 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-baseline" aria-label={`${COMPANY.name} home`}>
-            <span className="text-2xl font-bold text-primary-600">{COMPANY.shortName}</span>
-            <span className="ml-1 text-xl text-gray-700">research</span>
+          <Link href="/" className="flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
+            <Image src="/recs-logo.png" alt="" width={44} height={42} priority />
+            <span className="flex flex-col leading-tight">
+              <span className="text-xl font-bold text-primary-900">{COMPANY.shortName}</span>
+              <span className="hidden text-xs text-gray-600 sm:block">{COMPANY.name}</span>
+            </span>
           </Link>
 
           <div className="hidden xl:block">

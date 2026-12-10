@@ -1,56 +1,78 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import EnquiryBox from '@/components/ui/EnquiryBox';
+import { telHref } from '@/lib/utils';
 import { COMPANY, FOOTER_GROUPS } from '@/content';
 
-const isPlaceholder = (value: string) => value.startsWith('[[TODO:');
 
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
-          <div className="col-span-2 md:col-span-3 lg:col-span-2">
-            <p className="text-xl font-bold">{COMPANY.name}</p>
-            <p className="mt-2 text-gray-400">{COMPANY.tagline}</p>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="flex items-center gap-3">
+              <span className="rounded-lg bg-white p-1.5">
+                <Image src="/recs-logo.png" alt="" width={40} height={38} />
+              </span>
+              <p className="text-lg font-bold leading-tight">{COMPANY.name}</p>
+            </div>
+            <p className="mt-3 text-gray-400">{COMPANY.tagline}</p>
             <ul className="mt-6 space-y-3 text-gray-300">
-              <li className="flex items-start gap-3">
-                <MapPin size={18} className="mt-1 shrink-0 text-primary-400" aria-hidden="true" />
-                <span>{COMPANY.address}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail size={18} className="shrink-0 text-primary-400" aria-hidden="true" />
-                <a href={`mailto:${COMPANY.email}`} className="hover:text-white">
-                  {COMPANY.email}
-                </a>
-              </li>
-              {!isPlaceholder(COMPANY.phone) && (
-                <li className="flex items-center gap-3">
-                  <Phone size={18} className="shrink-0 text-primary-400" aria-hidden="true" />
-                  <a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, '')}`} className="hover:text-white">
-                    {COMPANY.phone}
-                  </a>
+              {COMPANY.offices.map((o) => (
+                <li key={o.country} className="flex items-start gap-3">
+                  <MapPin size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-white">{o.city}:</span> {o.address}
+                  </span>
                 </li>
-              )}
+              ))}
+              <li className="flex items-start gap-3">
+                <Mail size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
+                <span className="flex flex-col">
+                  {COMPANY.emails.map((e) => (
+                    <a key={e} href={`mailto:${e}`} className="hover:text-white">
+                      {e}
+                    </a>
+                  ))}
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
+                <span className="flex flex-col">
+                  {COMPANY.phones.map((p) => (
+                    <a key={p} href={telHref(p)} className="hover:text-white">
+                      {p}
+                    </a>
+                  ))}
+                </span>
+              </li>
             </ul>
           </div>
-          {FOOTER_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h2 className="mb-4 font-semibold">{group.title}</h2>
-              <ul className="space-y-2">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-gray-400 hover:text-white">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h2 className="mb-4 font-semibold">{group.title}</h2>
+                <ul className="space-y-2 text-sm">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="text-gray-400 hover:text-white">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="lg:col-span-4">
+            <EnquiryBox />
+          </div>
         </div>
-        <div className="mt-8 border-t border-gray-800 pt-8 text-center text-gray-400">
+        <div className="mt-10 border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
           <p>
-            &copy; {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {COMPANY.name}. Registered in Pakistan and Kenya.
           </p>
         </div>
       </div>

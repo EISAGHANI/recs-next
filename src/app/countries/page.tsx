@@ -1,13 +1,12 @@
-import CardGrid from '@/components/page/CardGrid';
+import CountriesSection from '@/components/home/CountriesSection';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
-import Section from '@/components/page/Section';
-import { COUNTRIES } from '@/content';
+import { SECTORS_INTRO } from '@/content';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Countries',
-  description: 'Research and consultancy across Zambia, Kenya, Rwanda and Zimbabwe.',
+  description: 'RECS is registered in Pakistan and Kenya, with offices in Islamabad and Nairobi.',
   path: '/countries',
 });
 
@@ -17,18 +16,9 @@ export default function CountriesPage() {
       <PageHero
         eyebrow="Where we work"
         title="Countries"
-        summary="Headquartered in Lusaka, we work with local teams across East and Southern Africa."
+        summary={`RECS is registered in Pakistan and Kenya, with offices in Islamabad and Nairobi. ${SECTORS_INTRO}`}
       />
-      <Section>
-        <CardGrid
-          items={COUNTRIES.map((c) => ({
-            href: `/countries/${c.slug}`,
-            title: `${c.flag} ${c.name}`,
-            summary: c.summary,
-            image: c.image,
-          }))}
-        />
-      </Section>
+      <CountriesSection />
       <CtaBanner />
     </>
   );

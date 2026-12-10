@@ -25,12 +25,26 @@ describe('validateContact', () => {
     expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name']);
   });
 
-  it('rejects missing and too-short subject and message', () => {
+  it('rejects too-short subject and message', () => {
     const r = validateContact({ name: 'Jane', email: 'jane@example.org', subject: 'Hi', message: 'short' });
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.errors.subject).toBeDefined();
     expect(r.errors.message).toBeDefined();
+  });
+
+  it('accepts a quick enquiry with only email and message', () => {
+    const r = validateContact({ email: 'jane@example.org', message: 'Can you run a baseline survey for us?' });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.name).toBeUndefined();
+    expect(r.data.subject).toBe('Website enquiry');
+  });
+
+  it('still requires a message', () => {
+    const r = validateContact({ email: 'jane@example.org' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.message).toBeDefined();
   });
 
   it('phone is optional but rejects letters', () => {

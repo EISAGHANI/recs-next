@@ -2,35 +2,31 @@ import HeroSection from "@/components/home/HeroSection";
 import AboutSection from "@/components/home/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import SectorsSection from "@/components/home/SectorsSection";
-import PublicationsSection from "@/components/home/PublicationsSection";
-import ApproachSection from "@/components/home/ApproachSection";
-import CountriesSection from "@/components/home/CountriesSection";
+import ValuesSection from "@/components/home/ValuesSection";
 import TeamSection from "@/components/home/TeamSection";
-import ImpactSection from "@/components/home/ImpactSection";
 import PartnersSection from "@/components/home/PartnersSection";
+import CountriesSection from "@/components/home/CountriesSection";
 import { COMPANY } from "@/content";
 import { pageMetadata } from "@/lib/seo";
 
-const homeTitle = `${COMPANY.name} | ${COMPANY.tagline}`;
+const homeTitle = `${COMPANY.shortName} | ${COMPANY.tagline}`;
 
 export const metadata = {
-  ...pageMetadata({ title: homeTitle, description: COMPANY.description, path: "/" }),
+  ...pageMetadata({ title: homeTitle, description: COMPANY.strapline, path: "/" }),
   title: { absolute: homeTitle },
 };
 
 export default function Home() {
   return (
-    <div>
+    <>
       <HeroSection />
       <AboutSection />
       <ServicesSection />
       <SectorsSection />
-      <PublicationsSection />
-      <ApproachSection />
-      <CountriesSection />
+      <ValuesSection />
       <TeamSection />
-      <ImpactSection />
       <PartnersSection />
-    </div>
+      <CountriesSection />
+    </>
   );
 }

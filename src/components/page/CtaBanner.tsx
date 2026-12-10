@@ -3,11 +3,15 @@ import Link from 'next/link';
 interface CtaBannerProps {
   title?: string;
   text?: string;
+  href?: string;
+  cta?: string;
 }
 
 export default function CtaBanner({
   title = 'Have a project in mind?',
   text = 'Tell us what you need to know. We will get back to you to discuss how we can help.',
+  href = '/contact',
+  cta = 'Talk to us',
 }: CtaBannerProps) {
   return (
     <section className="bg-primary-700 text-white">
@@ -17,10 +21,10 @@ export default function CtaBanner({
           <p className="mt-2 max-w-2xl text-primary-100">{text}</p>
         </div>
         <Link
-          href="/contact"
+          href={href}
           className="shrink-0 rounded-full bg-white px-8 py-3 font-semibold text-primary-700 transition hover:bg-primary-50"
         >
-          Talk to us
+          {cta}
         </Link>
       </div>
     </section>

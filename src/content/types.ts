@@ -1,87 +1,66 @@
 export type IconName =
-  | 'search'
-  | 'database'
-  | 'bar-chart'
+  | 'clipboard-list'
+  | 'store'
+  | 'landmark'
   | 'activity'
-  | 'wrench'
-  | 'clipboard-check'
-  | 'heart-pulse'
+  | 'flask'
+  | 'database'
+  | 'shield-check'
+  | 'smartphone'
   | 'graduation-cap'
-  | 'sprout'
-  | 'trending-up';
-
-export interface ImageRef {
-  src: string;
-  alt: string;
-}
+  | 'heart-pulse'
+  | 'apple'
+  | 'droplet'
+  | 'bar-chart'
+  | 'scale'
+  | 'users'
+  | 'cloud-rain';
 
 export interface Service {
   slug: string;
   title: string;
-  summary: string;
   icon: IconName;
-  body: string[];
-  deliverables: string[];
+  description: string;
+  /** Optional named methods, shown as a list. */
+  methods?: string[];
 }
 
 export interface Sector {
   slug: string;
   title: string;
-  summary: string;
   icon: IconName;
-  image: ImageRef;
-  body: string[];
-  focusAreas: string[];
+  description: string;
 }
+
+export interface Office {
+  country: string;
+  city: string;
+  address: string;
+}
+
+export type TeamGroup = 'leadership' | 'pakistan' | 'kenya';
 
 export interface Country {
   slug: string;
   name: string;
   flag: string;
   summary: string;
-  image: ImageRef;
   body: string[];
-  isHeadquarters: boolean;
+  office: Office;
+  team: TeamGroup;
 }
 
 export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  photo?: ImageRef;
+  group: TeamGroup;
 }
 
-export interface CaseStudy {
-  slug: string;
-  title: string;
-  client: string;
-  /** Sector slug */
-  sector: string;
-  /** Country slug */
-  country: string;
-  year: number | string;
-  summary: string;
-  outcomes: string[];
-}
-
-export interface JobOpening {
-  title: string;
-  location: string;
-  type: 'Full-time' | 'Contract' | 'Consultancy';
-  /** ISO date (YYYY-MM-DD), last day applications are accepted */
-  closes: string;
-  description: string;
-}
-
-export interface Article {
-  slug: string;
-  title: string;
-  /** ISO date (YYYY-MM-DD) */
-  date: string;
-  location: string;
-  image: ImageRef;
-  summary: string;
-  body: string[];
+export interface Partner {
+  name: string;
+  /** Common abbreviation, e.g. "FCDO". */
+  short?: string;
 }
 
 export interface NavItem {
@@ -94,21 +73,17 @@ export interface Company {
   name: string;
   shortName: string;
   tagline: string;
-  description: string;
+  strapline: string;
+  intro: string[];
+  about: string[];
+  researchStrength: string;
+  vision: string;
+  values: string;
+  commitment: string;
+  clients: string;
+  /** Main enquiry inbox. */
   email: string;
-  careersEmail: string;
-  phone: string;
-  address: string;
-  founded: string;
-  social: { linkedin?: string; x?: string };
-}
-
-export interface Stat {
-  label: string;
-  value: string;
-}
-
-export interface Principle {
-  title: string;
-  description: string;
+  emails: string[];
+  phones: string[];
+  offices: Office[];
 }
