@@ -1,4 +1,4 @@
-import { SITE_URL, organizationJsonLd, pageMetadata } from '@/lib/seo';
+import { SITE_URL, organizationJsonLd, pageMetadata, resolveSiteUrl } from '@/lib/seo';
 
 describe('seo', () => {
   it('SITE_URL has no trailing slash', () => {
@@ -25,5 +25,29 @@ describe('seo', () => {
     expect(ld.url).toBe(SITE_URL);
     expect(ld.areaServed).toEqual(['Zambia', 'Kenya', 'Rwanda', 'Zimbabwe']);
     expect(ld.address).toMatchObject({ addressLocality: 'Lusaka', addressCountry: 'ZM' });
+  });
+
+  describe('resolveSiteUrl', () => {
+    it('uses NEXT_PUBLIC_SITE_URL without trailing slash', () => {
+      expect(resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://recsr.com/' })).toBe('https://recsr.com');
+    });
+
+    it('falls back to the Vercel production domain', () => {
+      expect(resolveSiteUrl({ NODE_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'recsr.com' })).toBe('https://recsr.com');
+    });
+
+    it('uses localhost outside production', () => {
+      expect(resolveSiteUrl({ NODE_ENV: 'development' })).toBe('http://localhost:3000');
+      expect(resolveSiteUrl({ NODE_ENV: 'test' })).toBe('http://localhost:3000');
+    });
+
+    it('refuses to build production with no site URL', () => {
+      expect(() => resolveSiteUrl({ NODE_ENV: 'production' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: '  ' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+    });
+
+    it('rejects a value that is not an absolute http(s) URL', () => {
+      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'recsr.com' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+    });
   });
 });
