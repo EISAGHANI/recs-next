@@ -1,0 +1,77 @@
+import { slugify } from '@/lib/utils';
+import {
+  ARTICLES,
+  CASE_STUDIES,
+  COUNTRIES,
+  SECTORS,
+  SERVICES,
+  getArticleBySlug,
+  getCountryBySlug,
+  getSectorBySlug,
+  getServiceBySlug,
+} from '@/content';
+import type { ImageRef } from '@/content/types';
+
+const collections: Record<string, { slug: string }[]> = {
+  services: SERVICES,
+  sectors: SECTORS,
+  countries: COUNTRIES,
+  articles: ARTICLES,
+  caseStudies: CASE_STUDIES,
+};
+
+describe('content', () => {
+  it.each(Object.entries(collections))('slugs are unique within %s', (_name, items) => {
+    const slugs = items.map((i) => i.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(Object.entries(collections))('slugs are url-safe in %s', (_name, items) => {
+    for (const { slug } of items) expect(slug).toBe(slugify(slug));
+  });
+
+  it('every entry has non-empty title/summary and alt text', () => {
+    const entries = [
+      ...SERVICES.map((s) => ({ title: s.title, summary: s.summary, image: undefined as ImageRef | undefined })),
+      ...SECTORS.map((s) => ({ title: s.title, summary: s.summary, image: s.image })),
+      ...COUNTRIES.map((c) => ({ title: c.name, summary: c.summary, image: c.image })),
+      ...ARTICLES.map((a) => ({ title: a.title, summary: a.summary, image: a.image })),
+    ];
+    for (const e of entries) {
+      expect(e.title.trim()).not.toBe('');
+      expect(e.summary.trim()).not.toBe('');
+      if (e.image) expect(e.image.alt.trim()).not.toBe('');
+    }
+  });
+
+  it('has the fixed slugs', () => {
+    expect(SERVICES.map((s) => s.slug)).toEqual([
+      'research-consulting',
+      'data-collection',
+      'data-analysis',
+      'monitoring-evaluation',
+      'implementation',
+      'technical-assistance',
+    ]);
+    expect(SECTORS.map((s) => s.slug)).toEqual(['health', 'education', 'agriculture', 'development']);
+    expect(COUNTRIES.map((c) => c.slug)).toEqual(['zambia', 'kenya', 'rwanda', 'zimbabwe']);
+  });
+
+  it('exactly one headquarters', () => {
+    expect(COUNTRIES.filter((c) => c.isHeadquarters).map((c) => c.slug)).toEqual(['zambia']);
+  });
+
+  it('lookups', () => {
+    expect(getServiceBySlug('data-collection')?.title).toBe('Data Collection');
+    expect(getServiceBySlug('nope')).toBeUndefined();
+    expect(getSectorBySlug('health')?.title).toBe('Health');
+    expect(getCountryBySlug('kenya')?.name).toBe('Kenya');
+    expect(getArticleBySlug(ARTICLES[0].slug)).toBe(ARTICLES[0]);
+  });
+
+  it('articles are sorted newest first', () => {
+    const times = ARTICLES.map((a) => Date.parse(a.date));
+    for (const t of times) expect(Number.isNaN(t)).toBe(false);
+    expect([...times].sort((a, b) => b - a)).toEqual(times);
+  });
+});
