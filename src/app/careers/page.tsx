@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
+import { pageMetadata } from '@/lib/seo';
 import { COMPANY, JOBS } from '@/content';
 import { formatDate } from '@/lib/utils';
 import { openJobs } from './open-jobs';
@@ -9,10 +9,11 @@ import { openJobs } from './open-jobs';
 // Re-check closing dates hourly so expired jobs disappear without a redeploy.
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Careers',
   description: `Work with ${COMPANY.name}: open positions for researchers, enumerators and consultants.`,
-};
+  path: '/careers',
+});
 
 export default function CareersPage() {
   const jobs = openJobs(JOBS, new Date());

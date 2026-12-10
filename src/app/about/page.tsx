@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
+import { pageMetadata } from '@/lib/seo';
 import { COMPANY, PARTNERS, PRINCIPLES, STATS, TEAM } from '@/content';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'About',
   description: COMPANY.description,
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
 import CardGrid from '@/components/page/CardGrid';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { SECTORS } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Sectors',
   description: 'Research and consultancy in health, education, agriculture and development.',
-};
+  path: '/sectors',
+});
 
 export default function SectorsPage() {
   return (

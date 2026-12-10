@@ -5,6 +5,7 @@ import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { ARTICLES, getArticleBySlug } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 import { formatMonthYear } from '@/lib/utils';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getArticleBySlug((await params).slug);
   if (!article) return {};
-  return { title: article.title, description: article.summary };
+  return pageMetadata({ title: article.title, description: article.summary, path: `/blog/${article.slug}` });
 }
 
 export default async function ArticlePage({ params }: Props) {

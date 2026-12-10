@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '@/components/page/PageHero';
 import ContactForm from '@/components/ui/ContactForm';
+import { pageMetadata } from '@/lib/seo';
 import { COMPANY } from '@/content';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Contact',
   description: `Get in touch with ${COMPANY.name} about research, data collection, evaluation or consultancy support.`,
-};
+  path: '/contact',
+});
 
 const isPlaceholder = (value: string) => value.startsWith('[[TODO:');
 

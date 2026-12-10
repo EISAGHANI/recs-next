@@ -1,15 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseStudyList from '@/components/page/CaseStudyList';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { CASE_STUDIES } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Our Work',
   description: 'Selected research, evaluation and implementation projects across East and Southern Africa.',
-};
+  path: '/our-work',
+});
 
 export default function OurWorkPage() {
   return (

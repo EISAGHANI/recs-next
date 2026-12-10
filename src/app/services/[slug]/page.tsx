@@ -6,6 +6,7 @@ import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { SERVICES, getServiceBySlug } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getServiceBySlug((await params).slug);
   if (!service) return {};
-  return { title: service.title, description: service.summary };
+  return pageMetadata({ title: service.title, description: service.summary, path: `/services/${service.slug}` });
 }
 
 export default async function ServicePage({ params }: Props) {

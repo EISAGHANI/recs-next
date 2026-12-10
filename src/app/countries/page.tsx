@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
 import CardGrid from '@/components/page/CardGrid';
 import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { COUNTRIES } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Countries',
   description: 'Research and consultancy across Zambia, Kenya, Rwanda and Zimbabwe.',
-};
+  path: '/countries',
+});
 
 export default function CountriesPage() {
   return (

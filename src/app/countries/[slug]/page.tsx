@@ -6,6 +6,7 @@ import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { CASE_STUDIES, COMPANY, COUNTRIES, getCountryBySlug } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = getCountryBySlug((await params).slug);
   if (!country) return {};
-  return { title: country.name, description: country.summary };
+  return pageMetadata({ title: country.name, description: country.summary, path: `/countries/${country.slug}` });
 }
 
 export default async function CountryPage({ params }: Props) {

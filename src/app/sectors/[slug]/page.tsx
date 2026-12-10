@@ -6,6 +6,7 @@ import CtaBanner from '@/components/page/CtaBanner';
 import PageHero from '@/components/page/PageHero';
 import Section from '@/components/page/Section';
 import { CASE_STUDIES, SECTORS, getSectorBySlug } from '@/content';
+import { pageMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sector = getSectorBySlug((await params).slug);
   if (!sector) return {};
-  return { title: sector.title, description: sector.summary };
+  return pageMetadata({ title: sector.title, description: sector.summary, path: `/sectors/${sector.slug}` });
 }
 
 export default async function SectorPage({ params }: Props) {
