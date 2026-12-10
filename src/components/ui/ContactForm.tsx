@@ -2,153 +2,163 @@
 
 import { useState } from 'react';
 import { Send } from 'lucide-react';
+import { COMPANY } from '@/content';
+import type { ContactErrors, ContactMessage } from '@/lib/contact';
+import { cn } from '@/lib/utils';
+
+type FieldName = keyof ContactMessage;
+type Status = 'idle' | 'sending' | 'success' | 'error';
+
+const EMPTY = { name: '', email: '', phone: '', subject: '', message: '', website: '' };
+
+const FIELDS: {
+  name: FieldName;
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'textarea';
+  required: boolean;
+  placeholder: string;
+  autoComplete?: string;
+}[] = [
+  { name: 'name', label: 'Full Name', type: 'text', required: true, placeholder: 'Your name', autoComplete: 'name' },
+  { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'you@organisation.org', autoComplete: 'email' },
+  { name: 'phone', label: 'Phone Number', type: 'tel', required: false, placeholder: '+260 …', autoComplete: 'tel' },
+  { name: 'subject', label: 'Subject', type: 'text', required: true, placeholder: 'How can we help?' },
+  { name: 'message', label: 'Message', type: 'textarea', required: true, placeholder: 'Tell us about your project or enquiry…' },
+];
+
+const inputClass = (invalid: boolean) =>
+  cn(
+    'w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent',
+    invalid ? 'border-red-500' : 'border-gray-300',
+  );
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
-  });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [formData, setFormData] = useState(EMPTY);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<Status>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
+    setErrors({});
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-        setTimeout(() => setStatus('idle'), 3000);
-      } else {
-        setStatus('error');
-        setTimeout(() => setStatus('idle'), 3000);
+        setFormData(EMPTY);
+        return;
       }
-    } catch (error) {
+
+      if (response.status === 400) {
+        const data = (await response.json().catch(() => ({}))) as { errors?: ContactErrors };
+        setErrors(data.errors ?? {});
+        setStatus('idle');
+        return;
+      }
+
       setStatus('error');
-      setTimeout(() => setStatus('idle'), 3000);
+    } catch {
+      setStatus('error');
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (status === 'success' || status === 'error') setStatus('idle');
+    if (errors[name as FieldName]) setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-            Full Name *
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="John Doe"
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-            Email Address *
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="john@example.com"
-          />
-        </div>
+        {FIELDS.map((field) => {
+          const error = errors[field.name];
+          const errorId = `${field.name}-error`;
+          const common = {
+            id: field.name,
+            name: field.name,
+            value: formData[field.name],
+            onChange: handleChange,
+            required: field.required,
+            placeholder: field.placeholder,
+            autoComplete: field.autoComplete,
+            'aria-invalid': error ? true : undefined,
+            'aria-describedby': error ? errorId : undefined,
+            className: inputClass(Boolean(error)),
+          };
+          return (
+            <div key={field.name} className={field.type === 'textarea' ? 'md:col-span-2' : undefined}>
+              <label htmlFor={field.name} className="block text-sm font-semibold text-gray-700 mb-2">
+                {field.label}
+                {field.required && ' *'}
+              </label>
+              {field.type === 'textarea' ? (
+                <textarea {...common} rows={6} className={cn(common.className, 'resize-y')} />
+              ) : (
+                <input {...common} type={field.type} />
+              )}
+              {error && (
+                <p id={errorId} className="mt-1 text-sm text-red-600">
+                  {error}
+                </p>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">
-            Phone Number
-          </label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            value={formData.phone}
-            onChange={handleChange}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="+260 XXX XXX XXX"
-          />
-        </div>
-        <div>
-          <label htmlFor="subject" className="block text-sm font-semibold text-gray-700 mb-2">
-            Subject *
-          </label>
-          <input
-            type="text"
-            id="subject"
-            name="subject"
-            value={formData.subject}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="How can we help?"
-          />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-          Message *
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
+      {/* Honeypot: hidden from people, filled in by naive bots. */}
+      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website}
           onChange={handleChange}
-          required
-          rows={6}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          placeholder="Tell us about your project or inquiry..."
         />
       </div>
 
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full md:w-auto bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center"
+        className="w-full md:w-auto bg-primary-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-primary-700 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center"
       >
         {status === 'sending' ? (
-          'Sending...'
+          'Sending…'
         ) : (
           <>
             Send Message
-            <Send size={20} className="ml-2" />
+            <Send size={20} className="ml-2" aria-hidden="true" />
           </>
         )}
       </button>
 
-      {status === 'success' && (
-        <p className="text-green-600 font-semibold">Message sent successfully! We&apos;ll get back to you soon.</p>
-      )}
-
-      {status === 'error' && (
-        <p className="text-red-600 font-semibold">Failed to send message. Please try again.</p>
-      )}
+      <div role="status" aria-live="polite">
+        {status === 'success' && (
+          <p className="text-green-700 font-semibold">
+            Message sent successfully! We&apos;ll get back to you soon.
+          </p>
+        )}
+        {status === 'error' && (
+          <p className="text-red-600 font-semibold">
+            Sorry, we couldn&apos;t send your message. Please try again later or email us at{' '}
+            <a href={`mailto:${COMPANY.email}`} className="underline">
+              {COMPANY.email}
+            </a>
+            .
+          </p>
+        )}
+      </div>
     </form>
   );
 }
