@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { COMPANY } from '@/content';
@@ -12,6 +13,13 @@ export default function AboutSection() {
           <h2 className="text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
             Credible evidence for better decisions
           </h2>
+          <Image
+            src="/recs-banner.png"
+            alt="RECS logo: Research, Evaluation and Consultancy Services"
+            width={1138}
+            height={145}
+            className="mt-8 h-auto w-full max-w-md"
+          />
         </div>
         <div className="space-y-5 text-lg leading-relaxed text-gray-700 lg:col-span-3">
           <p className="text-xl text-gray-900">{lead}</p>

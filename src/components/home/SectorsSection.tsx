@@ -1,31 +1,61 @@
 import { iconFor } from '@/components/page/CardGrid';
-import { SECTORS, SECTORS_INTRO } from '@/content';
+import { COMPANY, SECTORS, SECTORS_INTRO } from '@/content';
+import type { Sector } from '@/content/types';
+
+function SectorItem({ sector }: { sector: Sector }) {
+  const Icon = iconFor(sector.icon);
+  return (
+    <li className="flex gap-5">
+      <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary-900/60 bg-primary-50 text-primary-900">
+        <Icon size={22} aria-hidden="true" />
+      </span>
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900">{sector.title}</h3>
+        <p className="mt-1 leading-relaxed text-gray-600">{sector.description}</p>
+      </div>
+    </li>
+  );
+}
 
 export default function SectorsSection() {
+  const half = Math.ceil(SECTORS.length / 2);
+  const left = SECTORS.slice(0, half);
+  const right = SECTORS.slice(half);
   return (
     <section className="bg-white py-20 md:py-28">
-      <div className="container mx-auto max-w-6xl px-4">
+      <div className="container mx-auto max-w-7xl px-4">
         <div className="mb-14 text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Where we add value</p>
           <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Our Sector Expertise</h2>
           <p className="mx-auto max-w-2xl text-lg text-gray-600">{SECTORS_INTRO}</p>
         </div>
-        <ul className="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
-          {SECTORS.map((sector) => {
-            const Icon = iconFor(sector.icon);
-            return (
-              <li key={sector.slug} className="flex gap-5">
-                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-primary-200 text-primary-700">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900">{sector.title}</h3>
-                  <p className="mt-1 leading-relaxed text-gray-600">{sector.description}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_minmax(0,20rem)_1fr] lg:gap-12">
+          <ul className="space-y-10">
+            {left.map((s) => (
+              <SectorItem key={s.slug} sector={s} />
+            ))}
+          </ul>
+          {/* Centre panel: a field photo can replace this graphic later. */}
+          <div
+            aria-hidden="true"
+            className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-primary-900 via-primary-800 to-primary-600 p-8 text-white lg:flex lg:flex-col lg:justify-between"
+          >
+            <div className="grid w-max grid-cols-3 gap-2">
+              <span className="h-5 w-5 bg-white/25" />
+              <span className="h-5 w-5 bg-primary-300/70" />
+              <span className="h-5 w-5" />
+              <span className="h-5 w-5" />
+              <span className="h-8 w-8 bg-secondary-500" />
+              <span className="h-5 w-5 bg-white/40" />
+            </div>
+            <p className="text-2xl font-bold leading-snug">{COMPANY.commitment}</p>
+          </div>
+          <ul className="space-y-10">
+            {right.map((s) => (
+              <SectorItem key={s.slug} sector={s} />
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

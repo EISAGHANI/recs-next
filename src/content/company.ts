@@ -39,16 +39,24 @@ export const COMPANY: Company = {
 };
 
 export const PARTNERS: Partner[] = [
-  { name: 'Global Alliance for Improved Nutrition', short: 'GAIN' },
-  { name: 'Global Affairs Canada', short: 'GAC' },
-  { name: 'Foreign, Commonwealth & Development Office', short: 'FCDO' },
-  { name: 'Palladium' },
-  { name: 'Save the Children' },
-  { name: 'Islamic Relief Worldwide' },
-  { name: 'Norwegian Church Aid' },
-  { name: 'NIRAS International' },
-  { name: 'Plan International' },
-  { name: 'Relief International' },
+  {
+    name: 'Global Alliance for Improved Nutrition',
+    short: 'GAIN',
+    wordmark: { text: 'GAIN', color: '#b5123e', sub: 'Global Alliance for Improved Nutrition' },
+  },
+  { name: 'Global Affairs Canada', short: 'GAC', wordmark: { text: 'Global Affairs Canada', color: '#d71920', sub: 'GAC' } },
+  {
+    name: 'Foreign, Commonwealth & Development Office',
+    short: 'FCDO',
+    wordmark: { text: 'Foreign, Commonwealth & Development Office', color: '#1f2937', sub: 'FCDO' },
+  },
+  { name: 'Palladium', wordmark: { text: 'Palladium', color: '#1f2937', sub: 'Make it possible' } },
+  { name: 'Save the Children', wordmark: { text: 'Save the Children', color: '#da291c' } },
+  { name: 'Islamic Relief Worldwide', wordmark: { text: 'Islamic Relief', color: '#0077c8', sub: 'Worldwide' } },
+  { name: 'Norwegian Church Aid', wordmark: { text: 'Norwegian Church Aid', color: '#5b2a6e', sub: 'Kirkens Nødhjelp' } },
+  { name: 'NIRAS International', wordmark: { text: 'NIRAS', color: '#c8102e', sub: 'International' } },
+  { name: 'Plan International', wordmark: { text: 'Plan International', color: '#0072ce' } },
+  { name: 'Relief International', wordmark: { text: 'Relief International', color: '#0067b1' } },
 ];
 
 export const CAREERS_INTRO =

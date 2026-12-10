@@ -61,6 +61,8 @@ export interface Partner {
   name: string;
   /** Common abbreviation, e.g. "FCDO". */
   short?: string;
+  /** How the partner's name is shown as a wordmark: the large text, its brand colour and a small line under it. */
+  wordmark?: { text: string; color: string; sub?: string };
 }
 
 export interface NavItem {
