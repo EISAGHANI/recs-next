@@ -35,12 +35,16 @@ describe('home sections', () => {
     expect(screen.queryByText(/company profile/i)).not.toBeInTheDocument();
   });
 
-  it('publications show the 3 latest articles linking to /blog/<slug>', () => {
-    render(<PublicationsSection />);
+  it('publications show at most the 3 latest articles linking to /blog/<slug>', () => {
+    const { container } = render(<PublicationsSection />);
+    if (ARTICLES.length === 0) {
+      expect(container).toBeEmptyDOMElement();
+      return;
+    }
     for (const a of ARTICLES.slice(0, 3)) {
       expect(screen.getByRole('link', { name: new RegExp(a.title) })).toHaveAttribute('href', `/blog/${a.slug}`);
     }
-    expect(screen.queryByText(ARTICLES[3].title)).not.toBeInTheDocument();
+    for (const a of ARTICLES.slice(3)) expect(screen.queryByText(a.title)).not.toBeInTheDocument();
   });
 
   it.each([

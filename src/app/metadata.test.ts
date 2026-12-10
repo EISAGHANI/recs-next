@@ -30,7 +30,9 @@ const cases: [string, () => Promise<Metadata> | Metadata][] = [
   ['/services/data-collection', () => service.generateMetadata(params('data-collection'))],
   ['/sectors/health', () => sector.generateMetadata(params('health'))],
   ['/countries/kenya', () => country.generateMetadata(params('kenya'))],
-  [`/blog/${ARTICLES[0].slug}`, () => article.generateMetadata(params(ARTICLES[0].slug))],
+  ...ARTICLES.map(
+    (a): [string, () => Promise<Metadata>] => [`/blog/${a.slug}`, () => article.generateMetadata(params(a.slug))],
+  ),
 ];
 
 describe('page metadata', () => {

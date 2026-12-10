@@ -12,7 +12,7 @@ describe('sitemap', () => {
     expect(urls).toContain(`${SITE_URL}/services/data-collection`);
     expect(urls).toContain(`${SITE_URL}/countries/zimbabwe`);
     expect(urls).toContain(`${SITE_URL}/sectors/health`);
-    expect(urls).toContain(`${SITE_URL}/blog/${ARTICLES[0].slug}`);
+    for (const a of ARTICLES) expect(urls).toContain(`${SITE_URL}/blog/${a.slug}`);
   });
 
   it('has no duplicate URLs', () => {

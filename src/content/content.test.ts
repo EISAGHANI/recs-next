@@ -1,6 +1,7 @@
 import { slugify } from '@/lib/utils';
 import {
   ARTICLES,
+  ALL_ARTICLES,
   CASE_STUDIES,
   COUNTRIES,
   SECTORS,
@@ -10,13 +11,14 @@ import {
   getSectorBySlug,
   getServiceBySlug,
 } from '@/content';
-import type { ImageRef } from '@/content/types';
+import type { Article, ImageRef } from '@/content/types';
+import { publishedArticles } from '@/content/articles';
 
 const collections: Record<string, { slug: string }[]> = {
   services: SERVICES,
   sectors: SECTORS,
   countries: COUNTRIES,
-  articles: ARTICLES,
+  articles: ALL_ARTICLES,
   caseStudies: CASE_STUDIES,
 };
 
@@ -66,11 +68,26 @@ describe('content', () => {
     expect(getServiceBySlug('nope')).toBeUndefined();
     expect(getSectorBySlug('health')?.title).toBe('Health');
     expect(getCountryBySlug('kenya')?.name).toBe('Kenya');
-    expect(getArticleBySlug(ARTICLES[0].slug)).toBe(ARTICLES[0]);
+    for (const a of ARTICLES) expect(getArticleBySlug(a.slug)).toBe(a);
+    expect(getArticleBySlug('nope')).toBeUndefined();
   });
 
-  it('articles are sorted newest first', () => {
-    const times = ARTICLES.map((a) => Date.parse(a.date));
+  it('publishedArticles excludes drafts whose body still has a placeholder', () => {
+    const base = { title: 'T', date: '2025-01-01', location: 'Zambia', image: { src: '/x.jpg', alt: 'x' }, summary: 'S' };
+    const drafts: Article[] = [
+      { ...base, slug: 'ready', body: ['Real text.'] },
+      { ...base, slug: 'draft', body: ['Intro.', '[[TODO: article text]]'] },
+      { ...base, slug: 'empty', body: [] },
+    ];
+    expect(publishedArticles(drafts).map((a) => a.slug)).toEqual(['ready']);
+  });
+
+  it('no published content renders a placeholder', () => {
+    expect(JSON.stringify(ARTICLES)).not.toContain('[[TODO:');
+  });
+
+  it('all articles (including drafts) are sorted newest first', () => {
+    const times = ALL_ARTICLES.map((a) => Date.parse(a.date));
     for (const t of times) expect(Number.isNaN(t)).toBe(false);
     expect([...times].sort((a, b) => b - a)).toEqual(times);
   });

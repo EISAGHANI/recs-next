@@ -21,15 +21,22 @@ export default function BlogPage() {
         summary="Practical lessons from our research, data collection and evaluation work."
       />
       <Section>
-        <CardGrid
-          items={ARTICLES.map((a) => ({
-            href: `/blog/${a.slug}`,
-            title: a.title,
-            summary: a.summary,
-            image: a.image,
-            meta: `${formatMonthYear(a.date)} · ${a.location}`,
-          }))}
-        />
+        {ARTICLES.length === 0 ? (
+          <div className="rounded-xl bg-gray-50 p-8 text-gray-700">
+            <p className="text-lg font-semibold text-gray-900">New articles are on their way.</p>
+            <p className="mt-2">Check back soon for practical lessons from our research and fieldwork.</p>
+          </div>
+        ) : (
+          <CardGrid
+            items={ARTICLES.map((a) => ({
+              href: `/blog/${a.slug}`,
+              title: a.title,
+              summary: a.summary,
+              image: a.image,
+              meta: `${formatMonthYear(a.date)} · ${a.location}`,
+            }))}
+          />
+        )}
       </Section>
       <CtaBanner />
     </>

@@ -30,6 +30,7 @@ test('every sitemap URL renders with one h1 and no console errors', async ({ pag
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.locator('h1'), path).toHaveCount(1);
+    await expect(page.getByText('[[TODO', { exact: false }), path).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });

@@ -1,7 +1,15 @@
 import type { Article } from './types';
 
-/** Newest first. */
-export const ARTICLES: Article[] = [
+/** An article is published once it has a body and no `[[TODO:` placeholder is left in it. */
+export function publishedArticles(articles: Article[]): Article[] {
+  return articles.filter((a) => a.body.length > 0 && !a.body.some((p) => p.includes('[[TODO:')));
+}
+
+/**
+ * Every article, including drafts. Newest first.
+ * Drafts (body still has a `[[TODO:` placeholder) stay off the site until their text is written.
+ */
+export const ALL_ARTICLES: Article[] = [
   {
     slug: 'language-considerations-zambia',
     title: 'Language Considerations for Research Projects in Zambia',
@@ -51,3 +59,6 @@ export const ARTICLES: Article[] = [
     body: ['[[TODO: article text]]'],
   },
 ];
+
+/** Published articles only: what the site shows. Newest first. */
+export const ARTICLES: Article[] = publishedArticles(ALL_ARTICLES);

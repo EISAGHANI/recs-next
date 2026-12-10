@@ -6,8 +6,10 @@ describe('/blog/[slug]', () => {
     expect(generateStaticParams().map((p) => p.slug)).toEqual(ARTICLES.map((a) => a.slug));
   });
 
-  it('generateMetadata uses the article title', async () => {
-    const meta = await generateMetadata({ params: Promise.resolve({ slug: ARTICLES[0].slug }) });
-    expect(meta.title).toBe(ARTICLES[0].title);
+  it('generateMetadata uses each article title', async () => {
+    for (const a of ARTICLES) {
+      const meta = await generateMetadata({ params: Promise.resolve({ slug: a.slug }) });
+      expect(meta.title).toBe(a.title);
+    }
   });
 });
