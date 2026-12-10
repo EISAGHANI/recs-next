@@ -1,20 +1,41 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import CaseStudyList from '@/components/page/CaseStudyList';
+import CtaBanner from '@/components/page/CtaBanner';
+import PageHero from '@/components/page/PageHero';
+import Section from '@/components/page/Section';
+import { CASE_STUDIES } from '@/content';
+
+export const metadata: Metadata = {
+  title: 'Our Work',
+  description: 'Selected research, evaluation and implementation projects across East and Southern Africa.',
+};
+
 export default function OurWorkPage() {
   return (
-    <div className="min-h-screen pt-24 pb-16">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          Our Work
-        </h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Explore our portfolio of projects and success stories.
-        </p>
-        <div className="prose prose-lg max-w-none">
-          <p>
-            Discover the impact we&apos;ve made across East and Southern Africa through our
-            diverse portfolio of research, evaluation, and implementation projects.
-          </p>
-        </div>
-      </div>
-    </div>
+    <>
+      <PageHero
+        eyebrow="Our work"
+        title="Projects and case studies"
+        summary="A selection of the research, evaluation and implementation work we have delivered with our partners."
+      />
+      <Section>
+        {CASE_STUDIES.length === 0 ? (
+          <div className="rounded-xl bg-gray-50 p-8 text-gray-700">
+            <p className="text-lg font-semibold text-gray-900">Case studies coming soon.</p>
+            <p className="mt-2">
+              Want to know whether we have done work like yours?{' '}
+              <Link href="/contact" className="font-semibold text-primary-700 underline">
+                Get in touch
+              </Link>
+              .
+            </p>
+          </div>
+        ) : (
+          <CaseStudyList items={CASE_STUDIES} />
+        )}
+      </Section>
+      <CtaBanner />
+    </>
   );
 }
