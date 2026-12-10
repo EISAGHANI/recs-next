@@ -4,7 +4,7 @@ import ContactPage from './contact/page';
 import SectorsPage from './sectors/page';
 import ServicesPage from './services/page';
 import TeamPage from './team/page';
-import { ASSOCIATE_NETWORK, COMPANY, PARTNERS, SECTORS, SERVICES, TEAM } from '@/content';
+import { ASSOCIATE_NETWORK, CAREERS_INTRO, COMPANY, PARTNERS, SECTORS, SERVICES, TEAM } from '@/content';
 
 describe('pages', () => {
   it('/services lists every service with an anchor and the impact evaluation methods', () => {
@@ -48,5 +48,16 @@ describe('pages', () => {
     for (const e of COMPANY.emails) {
       expect(screen.getAllByRole('link', { name: e })[0]).toHaveAttribute('href', `mailto:${e}`);
     }
+  });
+});
+
+describe('/careers', () => {
+  it('shows the roster heading, intro and form', async () => {
+    const { default: CareersPage } = await import('@/app/careers/page');
+    render(<CareersPage />);
+    expect(screen.getByRole('heading', { level: 1, name: /join our field and consultant roster/i })).toBeInTheDocument();
+    expect(screen.getByText(CAREERS_INTRO)).toBeInTheDocument();
+    expect(screen.getByLabelText(/upload your cv/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /register/i })).toBeInTheDocument();
   });
 });
