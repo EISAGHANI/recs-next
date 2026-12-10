@@ -8,6 +8,15 @@ import CountriesSection from "@/components/home/CountriesSection";
 import TeamSection from "@/components/home/TeamSection";
 import ImpactSection from "@/components/home/ImpactSection";
 import PartnersSection from "@/components/home/PartnersSection";
+import { COMPANY } from "@/content";
+import { pageMetadata } from "@/lib/seo";
+
+const homeTitle = `${COMPANY.name} | ${COMPANY.tagline}`;
+
+export const metadata = {
+  ...pageMetadata({ title: homeTitle, description: COMPANY.description, path: "/" }),
+  title: { absolute: homeTitle },
+};
 
 export default function Home() {
   return (

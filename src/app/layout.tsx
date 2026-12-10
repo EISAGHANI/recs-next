@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { COMPANY } from "@/content";
+import { SITE_URL, organizationJsonLd } from "@/lib/seo";
+
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "RECS - Empowering Communities Across Africa",
-  description: "Building sustainable futures through innovative solutions in health, education, agriculture, and development.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${COMPANY.name} | ${COMPANY.tagline}`,
+    template: `%s | ${COMPANY.name}`,
+  },
+  description: COMPANY.description,
 };
 
 export default function RootLayout({
@@ -14,13 +23,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="min-h-screen">
+        <main id="main" className="min-h-screen">
           {children}
         </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

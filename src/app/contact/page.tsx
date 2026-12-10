@@ -1,95 +1,94 @@
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import PageHero from '@/components/page/PageHero';
 import ContactForm from '@/components/ui/ContactForm';
+import { pageMetadata } from '@/lib/seo';
+import { COMPANY } from '@/content';
+
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description: `Get in touch with ${COMPANY.name} about research, data collection, evaluation or consultancy support.`,
+  path: '/contact',
+});
+
+const isPlaceholder = (value: string) => value.startsWith('[[TODO:');
 
 export default function ContactPage() {
   return (
-    <div className="pt-24">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h1>
-          <p className="text-xl max-w-2xl mx-auto">
-            Have a project in mind? We&apos;d love to hear from you. Send us a message and we&apos;ll respond as soon as possible.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Get in touch"
+        summary="Have a project in mind? Tell us about it and we'll respond as soon as possible."
+      />
 
-      {/* Contact Info & Form */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Contact Information */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-                <div className="space-y-4">
-                  <div className="flex items-start">
-                    <MapPin className="text-blue-600 mr-4 mt-1" size={24} />
-                    <div>
-                      <h3 className="font-semibold mb-1">Address</h3>
-                      <p className="text-gray-600">
-                        69 Chitimukulu Road, PHI<br />
-                        Lusaka, Zambia
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <Mail className="text-blue-600 mr-4 mt-1" size={24} />
-                    <div>
-                      <h3 className="font-semibold mb-1">Email</h3>
-                      <p className="text-gray-600">info@RECSr.com</p>
-                      <p className="text-gray-600">careers@RECSr.com</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <Phone className="text-blue-600 mr-4 mt-1" size={24} />
-                    <div>
-                      <h3 className="font-semibold mb-1">Phone</h3>
-                      <p className="text-gray-600">+260 XXX XXX XXX</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start">
-                    <Clock className="text-blue-600 mr-4 mt-1" size={24} />
-                    <div>
-                      <h3 className="font-semibold mb-1">Business Hours</h3>
-                      <p className="text-gray-600">
-                        Monday - Friday: 8:00 AM - 5:00 PM<br />
-                        Saturday - Sunday: Closed
-                      </p>
-                    </div>
-                  </div>
+        <div className="container mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 lg:grid-cols-3">
+          <div>
+            <h2 className="mb-6 text-2xl font-bold text-gray-900">Contact information</h2>
+            <ul className="space-y-6 text-gray-700">
+              <li className="flex items-start gap-4">
+                <MapPin className="mt-1 shrink-0 text-primary-600" size={24} aria-hidden="true" />
+                <div>
+                  <h3 className="mb-1 font-semibold text-gray-900">Address</h3>
+                  <p>{COMPANY.address}</p>
                 </div>
-              </div>
-            </div>
+              </li>
+              <li className="flex items-start gap-4">
+                <Mail className="mt-1 shrink-0 text-primary-600" size={24} aria-hidden="true" />
+                <div>
+                  <h3 className="mb-1 font-semibold text-gray-900">Email</h3>
+                  <p>
+                    <a href={`mailto:${COMPANY.email}`} className="hover:text-primary-700">
+                      {COMPANY.email}
+                    </a>
+                  </p>
+                  <p>
+                    <a href={`mailto:${COMPANY.careersEmail}`} className="hover:text-primary-700">
+                      {COMPANY.careersEmail}
+                    </a>
+                  </p>
+                </div>
+              </li>
+              {!isPlaceholder(COMPANY.phone) && (
+                <li className="flex items-start gap-4">
+                  <Phone className="mt-1 shrink-0 text-primary-600" size={24} aria-hidden="true" />
+                  <div>
+                    <h3 className="mb-1 font-semibold text-gray-900">Phone</h3>
+                    <p>
+                      <a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, '')}`} className="hover:text-primary-700">
+                        {COMPANY.phone}
+                      </a>
+                    </p>
+                  </div>
+                </li>
+              )}
+            </ul>
+          </div>
 
-            {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <div className="bg-white p-8 rounded-lg shadow-md">
-                <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
-                <ContactForm />
-              </div>
+          <div className="lg:col-span-2">
+            <div className="rounded-xl bg-white p-8 shadow-md ring-1 ring-gray-100">
+              <h2 className="mb-6 text-2xl font-bold text-gray-900">Send us a message</h2>
+              <ContactForm />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section (Placeholder) */}
       <section className="pb-16">
-        <div className="container mx-auto px-4">
-          <div className="bg-gray-200 h-96 rounded-lg overflow-hidden">
+        <div className="container mx-auto max-w-6xl px-4">
+          <div className="h-96 overflow-hidden rounded-xl bg-gray-200">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.1234567890!2d28.287!3d-15.416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDI0JzU3LjYiUyAyOMKwMTcnMTMuMiJF!5e0!3m2!1sen!2szm!4v1234567890"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(COMPANY.address)}&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0 }}
-              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="RECS Research Location"
+              title={`Map showing ${COMPANY.name} office location`}
             />
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

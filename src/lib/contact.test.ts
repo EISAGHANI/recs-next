@@ -1,0 +1,66 @@
+import { validateContact } from '@/lib/contact';
+
+const valid = {
+  name: '  Jane Banda ',
+  email: ' jane@example.org ',
+  phone: '+260 97 123 4567',
+  subject: 'Baseline survey',
+  message: 'We need a baseline survey in Eastern Province.',
+};
+
+describe('validateContact', () => {
+  it('accepts a valid message and trims fields', () => {
+    const r = validateContact(valid);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.data.name).toBe('Jane Banda');
+    expect(r.data.email).toBe('jane@example.org');
+    expect(r.isBot).toBe(false);
+  });
+
+  it('rejects short name / bad email / 5001-char message with field errors', () => {
+    const r = validateContact({ ...valid, name: 'J', email: 'not-an-email', message: 'x'.repeat(5001) });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(Object.keys(r.errors).sort()).toEqual(['email', 'message', 'name']);
+  });
+
+  it('rejects missing and too-short subject and message', () => {
+    const r = validateContact({ name: 'Jane', email: 'jane@example.org', subject: 'Hi', message: 'short' });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.errors.subject).toBeDefined();
+    expect(r.errors.message).toBeDefined();
+  });
+
+  it('phone is optional but rejects letters', () => {
+    const { phone: _phone, ...noPhone } = valid;
+    const withoutPhone = validateContact(noPhone);
+    expect(withoutPhone.ok).toBe(true);
+    if (withoutPhone.ok) expect(withoutPhone.data.phone).toBeUndefined();
+
+    const bad = validateContact({ ...valid, phone: 'call me' });
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) expect(bad.errors.phone).toBeDefined();
+  });
+
+  it('flags honeypot as bot', () => {
+    const r = validateContact({ ...valid, website: 'http://spam.example' });
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.isBot).toBe(true);
+  });
+
+  it('rejects non-object input', () => {
+    for (const input of [null, 'text', 42, ['a']]) {
+      const r = validateContact(input);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errors).toEqual({ message: 'Invalid request' });
+    }
+  });
+
+  it('rejects non-string field values', () => {
+    const r = validateContact({ ...valid, name: { first: 'Jane' } });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.name).toBeDefined();
+  });
+});

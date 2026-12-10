@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { COMPANY } from '@/content';
 
 const slides = [
   {
@@ -47,10 +48,14 @@ export default function HeroSection() {
 
   return (
     <section className="relative h-screen w-full overflow-hidden pt-16">
+      <h1 className="sr-only">
+        {COMPANY.name}: {COMPANY.tagline}
+      </h1>
       {/* Slides */}
       {slides.map((slide, index) => (
         <div
           key={slide.id}
+          aria-hidden={index !== currentSlide}
           className={`absolute inset-0 transition-opacity duration-700 ${
             index === currentSlide ? 'opacity-100' : 'opacity-0'
           }`}
@@ -68,14 +73,15 @@ export default function HeroSection() {
           <div className="relative h-full flex items-center">
             <div className="container mx-auto px-4 md:px-8 max-w-5xl">
               <div className="text-white">
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-wide">
+                <p className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-wide">
                   {slide.title}
-                </h1>
+                </p>
                 <p className="text-lg md:text-xl mb-8 max-w-3xl leading-relaxed">
                   {slide.description}
                 </p>
                 <Link
-                  href="/company"
+                  href="/about"
+                  tabIndex={index === currentSlide ? undefined : -1}
                   className="inline-block px-8 py-3 bg-primary-600 text-white text-sm font-semibold rounded-full hover:bg-primary-700 transition-all uppercase tracking-wide"
                 >
                   ABOUT US

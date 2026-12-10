@@ -1,167 +1,54 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Facebook, Linkedin, Youtube } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { COMPANY, CONTACT_PATH } from '@/content';
+import Navigation from './Navigation';
 
-/**
- * Header Component
- * Main header with logo, navigation, and mobile menu
- * Features: Sticky header, social icons, CTA button
- */
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const navItems = [
-    { href: '/data-collection', label: 'Data Collection' },
-    { href: '/evaluation', label: 'Evaluation' },
-    { href: '/technical-assistance', label: 'Technical Assistance' },
-    { href: '/implementation', label: 'Implementation' },
-    { href: '/our-work', label: 'Our Work' },
-    { href: '/company', label: 'Company' },
-  ];
-
-  const isActive = (href: string) => pathname === href;
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => setIsMobileMenuOpen(false), [pathname]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <div className="text-2xl font-bold text-primary-600">
-              RECS
-            </div>
-            <div className="text-xl text-gray-700 ml-1">research</div>
+        <div className="flex h-16 items-center justify-between gap-4">
+          <Link href="/" className="flex items-baseline" aria-label={`${COMPANY.name} home`}>
+            <span className="text-2xl font-bold text-primary-600">{COMPANY.shortName}</span>
+            <span className="ml-1 text-xl text-gray-700">research</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8 flex-1 justify-center">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors ${
-                  isActive(item.href)
-                    ? 'text-primary-600'
-                    : 'text-gray-700 hover:text-primary-600'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Right Side: Social Icons + CTA Button */}
-          <div className="hidden lg:flex items-center space-x-4">
-            {/* Social Icons */}
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 hover:text-primary-600 transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook size={18} />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 hover:text-primary-600 transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 hover:text-primary-600 transition-colors"
-              aria-label="YouTube"
-            >
-              <Youtube size={18} />
-            </a>
-
-            {/* CTA Button */}
-            <Link
-              href="/contact"
-              className="ml-4 px-6 py-2 border-2 border-gray-900 text-gray-900 text-sm font-semibold rounded-full hover:bg-gray-900 hover:text-white transition-all"
-            >
-              WORK WITH US
-            </Link>
+          <div className="hidden xl:block">
+            <Navigation />
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-gray-900"
-            aria-label="Toggle menu"
+          <Link
+            href={CONTACT_PATH}
+            className="hidden rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-primary-700 xl:inline-block"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            Get in touch
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((v) => !v)}
+            className="p-2 text-gray-900 xl:hidden"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-gray-200">
-            <nav className="flex flex-col space-y-3">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    isActive(item.href)
-                      ? 'text-primary-600'
-                      : 'text-gray-700'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              
-              {/* Mobile Social Icons */}
-              <div className="flex items-center space-x-4 px-4 pt-4 border-t border-gray-200">
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-primary-600"
-                >
-                  <Facebook size={20} />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-primary-600"
-                >
-                  <Linkedin size={20} />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-primary-600"
-                >
-                  <Youtube size={20} />
-                </a>
-              </div>
-
-              {/* Mobile CTA Button */}
-              <div className="px-4 pt-2">
-                <Link
-                  href="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block w-full text-center px-6 py-2 border-2 border-gray-900 text-gray-900 text-sm font-semibold rounded-full hover:bg-gray-900 hover:text-white transition-all"
-                >
-                  WORK WITH US
-                </Link>
-              </div>
-            </nav>
+          <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 py-2 xl:hidden">
+            <Navigation isMobile onClose={() => setIsMobileMenuOpen(false)} />
           </div>
         )}
       </div>

@@ -66,3 +66,15 @@ export function isClient(): boolean {
 export function formatNumber(num: number): string {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
+
+/**
+ * Format an ISO date (YYYY-MM-DD) as "Month YYYY", read in UTC so the month
+ * never shifts with the server's or visitor's timezone.
+ */
+export function formatMonthYear(isoDate: string): string {
+  return new Date(`${isoDate.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

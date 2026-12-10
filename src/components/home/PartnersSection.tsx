@@ -1,38 +1,23 @@
-const partners = [
-  { name: 'WHO' },
-  { name: 'UNICEF' },
-  { name: 'World Bank' },
-  { name: 'USAID' },
-  { name: 'DFID' },
-  { name: 'Gates Foundation' },
-];
+import Image from 'next/image';
+import { PARTNERS } from '@/content';
 
 export default function PartnersSection() {
+  if (PARTNERS.length === 0) return null;
+
   return (
     <section className="py-20 bg-white">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
-          <span className="text-primary-600 text-sm font-semibold tracking-wide uppercase mb-4 block">
-            Partners
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-            Trusted By Leading Organizations
-          </h2>
-          <p className="text-lg text-gray-600">
-            We work with governments, NGOs, and international organizations
-          </p>
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="mb-12 text-center">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Partners</p>
+          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">Who we work with</h2>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
-          {partners.map((partner) => (
-            <div
-              key={partner.name}
-              className="flex items-center justify-center h-20 bg-gray-50 rounded-lg border border-gray-200 px-4"
-            >
-              <p className="text-gray-400 font-medium text-sm">{partner.name}</p>
-            </div>
+        <ul className="flex flex-wrap items-center justify-center gap-10">
+          {PARTNERS.map((p) => (
+            <li key={p.name} className="text-xl font-semibold text-gray-500">
+              {p.logo ? <Image src={p.logo.src} alt={p.logo.alt} width={160} height={64} /> : p.name}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
