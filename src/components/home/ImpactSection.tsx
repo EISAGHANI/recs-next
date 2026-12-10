@@ -1,42 +1,20 @@
-const stats = [
-  {
-    number: '70+',
-    label: 'Projects Completed',
-  },
-  {
-    number: '4',
-    label: 'Countries',
-  },
-  {
-    number: '500K+',
-    label: 'Lives Impacted',
-  },
-  {
-    number: '15+',
-    label: 'Years of Experience',
-  },
-];
+import { STATS } from '@/content';
 
 export default function ImpactSection() {
+  if (STATS.length === 0) return null;
+
   return (
     <section className="py-20 bg-primary-600 text-white">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Impact</h2>
-          <p className="text-lg text-primary-100">
-            Creating meaningful change across Africa
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">
-                {stat.number}
-              </div>
-              <div className="text-base text-primary-100">{stat.label}</div>
+      <div className="container mx-auto max-w-6xl px-4">
+        <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">Our Impact</h2>
+        <dl className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="text-primary-100">{s.label}</dt>
+              <dd className="mb-2 text-4xl font-bold md:text-5xl">{s.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

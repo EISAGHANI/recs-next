@@ -7,6 +7,8 @@ const serviceLinks: NavItem[] = SERVICES.map((s) => ({ label: s.title, href: `/s
 const sectorLinks: NavItem[] = SECTORS.map((s) => ({ label: s.title, href: `/sectors/${s.slug}` }));
 const countryLinks: NavItem[] = COUNTRIES.map((c) => ({ label: c.name, href: `/countries/${c.slug}` }));
 
+export const CONTACT_PATH = '/contact';
+
 export const NAVIGATION: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
