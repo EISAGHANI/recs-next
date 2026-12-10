@@ -7,7 +7,7 @@ interface CtaBannerProps {
 
 export default function CtaBanner({
   title = 'Have a project in mind?',
-  text = 'Tell us what you need to know. We will get back to you with ideas, a plan and a quote.',
+  text = 'Tell us what you need to know. We will get back to you to discuss how we can help.',
 }: CtaBannerProps) {
   return (
     <section className="bg-primary-700 text-white">

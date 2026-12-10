@@ -84,7 +84,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'technical-assistance',
     title: 'Technical Assistance',
-    summary: 'Specialist advice and capacity building for governments, NGOs and development partners.',
+    summary: 'Specialist advice and capacity building for organisations working in development.',
     icon: 'clipboard-check',
     body: [
       'We provide technical experts who work alongside your team to strengthen systems, processes and skills.',

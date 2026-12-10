@@ -5,7 +5,7 @@ export const COMPANY: Company = {
   shortName: 'RECS',
   tagline: 'Data, Research & Insights for Sustainable Impact',
   description:
-    'RECS Research is a research and consultancy firm headquartered in Lusaka, Zambia. We deliver reliable data, rigorous research and practical advice to donors, NGOs, multilaterals, governments and universities working across East and Southern Africa.',
+    'RECS Research is a research and consultancy firm headquartered in Lusaka, Zambia. We deliver reliable data, rigorous research and practical advice to donors, NGOs, multilaterals and universities working across East and Southern Africa.',
   email: 'info@RECSr.com',
   careersEmail: 'careers@RECSr.com',
   phone: '[[TODO: Lusaka office phone]]',

@@ -11,7 +11,7 @@ export const COUNTRIES: Country[] = [
       alt: 'Landscape in Zambia',
     },
     body: [
-      'RECS Research is headquartered in Lusaka. From here we coordinate research, data collection and consultancy assignments across all ten provinces.',
+      'RECS Research is headquartered in Lusaka. From here we coordinate our research, data collection and consultancy work.',
     ],
     isHeadquarters: true,
   },
@@ -24,7 +24,7 @@ export const COUNTRIES: Country[] = [
       src: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1600',
       alt: 'Landscape in Kenya',
     },
-    body: ['We deliver research and data collection in Kenya with experienced local field teams.'],
+    body: ['We deliver research and data collection in Kenya.'],
     isHeadquarters: false,
   },
   {
