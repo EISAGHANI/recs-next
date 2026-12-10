@@ -1,73 +1,71 @@
-# recs-next
+# RECS Research website
 
-This is a [Next.js](https://nextjs.org) project using the App Router structure.
+The website of RECS Research, a research and consultancy firm headquartered in Lusaka, Zambia.
+Built with [Next.js](https://nextjs.org) (App Router), TypeScript and Tailwind CSS. Every page is
+generated statically from the content files in `src/content/`.
 
-## Getting Started
-
-First, install the dependencies:
+## Getting started
 
 ```bash
 npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-Then, run the development server:
+## Editing content
+
+All text, lists and images live in `src/content/`. Pages, navigation, the footer and the home page only
+display this data, so you never need to touch a component to change wording.
+
+| File | What it holds |
+|------|---------------|
+| `company.ts` | Company name, tagline, description, contact details, principles, stats, team, partners |
+| `services.ts` | The six services (one page each under `/services/<slug>`) |
+| `sectors.ts` | Health, Education, Agriculture, Development (`/sectors/<slug>`) |
+| `countries.ts` | Zambia, Kenya, Rwanda, Zimbabwe (`/countries/<slug>`) |
+| `work.ts` | Case studies shown on Our Work and on sector/country pages |
+| `careers.ts` | Job openings; jobs past their `closes` date are hidden automatically |
+| `articles.ts` | Insights / blog articles (`/blog/<slug>`), newest first |
+| `navigation.ts` | Main menu and footer links (built from the lists above) |
+
+Sections whose list is empty (team, partners, stats, case studies) are hidden on the site.
+
+### Placeholders and the launch check
+
+Anything RECS still needs to supply is written as `[[TODO: ...]]`. Stock photos come from
+`images.unsplash.com`. Before going live, run:
 
 ```bash
-npm run dev
+npm run check:content
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It lists every remaining placeholder with its file and line and fails until there are none. Once the real
+photos are in `public/`, remove `images.unsplash.com` and `via.placeholder.com` from `next.config.ts`.
 
-## Project Structure
+## Environment variables
 
-This project uses the Next.js App Router with the following structure:
+See `.env.example`.
 
-```
-recs-next/
-├── src/
-│   ├── app/                    # App Router directory
-│   │   ├── api/               # API routes
-│   │   │   └── hello/
-│   │   │       └── route.ts   # API endpoint
-│   │   ├── about/             # About page route
-│   │   │   ├── page.tsx       # About page component
-│   │   │   └── loading.tsx    # Loading UI
-│   │   ├── blog/              # Blog routes
-│   │   │   └── [slug]/        # Dynamic route
-│   │   │       └── page.tsx   # Dynamic blog post page
-│   │   ├── layout.tsx         # Root layout
-│   │   ├── page.tsx           # Home page
-│   │   └── globals.css        # Global styles
-│   └── components/            # Reusable components
-│       └── Button.tsx
-├── public/                    # Static assets
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── ...
-├── next.config.ts            # Next.js configuration
-├── tailwind.config.ts        # Tailwind CSS configuration
-├── tsconfig.json             # TypeScript configuration
-└── package.json              # Project dependencies
+| Variable | Purpose |
+|----------|---------|
+| `RESEND_API_KEY` | Secret key for [Resend](https://resend.com), which delivers contact-form enquiries |
+| `CONTACT_FROM_EMAIL` | Sender address on a domain verified in Resend, e.g. `RECS Website <website@recsr.com>` |
+| `CONTACT_TO_EMAIL` | Inbox for enquiries (defaults to the company email) |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the site, used for canonical links, the sitemap and social previews |
 
-```
+Without `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` the contact form shows visitors an error with the company
+email address instead of pretending the message was sent.
 
-## App Router Features
+## Scripts
 
-- **File-based routing**: Routes are defined by the folder structure in `src/app`
-- **Layouts**: Shared UI with `layout.tsx` files
-- **Loading UI**: Loading states with `loading.tsx` files
-- **API Routes**: Server endpoints in `src/app/api`
-- **Dynamic Routes**: URL parameters with `[param]` folders
-- **TypeScript**: Full TypeScript support
-- **Tailwind CSS**: Utility-first CSS framework
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript (if it reports missing pages after deleting a route, run `rm -rf .next`) |
+| `npm test` | Unit and component tests (Vitest) |
+| `npm run e2e` | End-to-end tests in Chromium (Playwright; builds and starts the site) |
+| `npm run check:content` | Launch check for placeholder content |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, build and end-to-end tests on every push.
