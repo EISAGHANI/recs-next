@@ -51,7 +51,7 @@ export default function EnquiryBox() {
     'w-full rounded-md border border-white/20 bg-white/10 px-3 py-2 text-white placeholder:text-white/50 focus:border-secondary-400 focus:outline-none focus:ring-2 focus:ring-secondary-400';
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl bg-primary-900 p-6 text-white shadow-lg ring-1 ring-white/10">
+    <form onSubmit={onSubmit} className="rounded-2xl bg-white/5 p-6 text-white ring-1 ring-white/15">
       <h2 className="text-lg font-semibold">Send us an enquiry</h2>
       <p className="mt-1 text-sm text-white/70">We reply from {COMPANY.email}.</p>
       <div className="mt-4 space-y-3">

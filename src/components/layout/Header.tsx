@@ -16,7 +16,7 @@ export default function Header() {
   useEffect(() => setIsMobileMenuOpen(false), [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
@@ -33,7 +33,7 @@ export default function Header() {
 
           <Link
             href={CONTACT_PATH}
-            className="hidden rounded-full bg-primary-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-primary-700 xl:inline-block"
+            className="hidden rounded-full bg-primary-900 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700 xl:inline-block"
           >
             Get in touch
           </Link>

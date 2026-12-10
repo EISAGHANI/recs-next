@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 interface CtaBannerProps {
   title?: string;
@@ -14,18 +15,20 @@ export default function CtaBanner({
   cta = 'Talk to us',
 }: CtaBannerProps) {
   return (
-    <section className="bg-primary-700 text-white">
-      <div className="container mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 md:flex-row md:items-center md:justify-between">
-        <div>
-          <h2 className="text-3xl font-bold">{title}</h2>
-          <p className="mt-2 max-w-2xl text-primary-100">{text}</p>
+    <section className="bg-white py-16 md:py-24">
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="flex flex-col items-start gap-8 rounded-3xl bg-primary-900 p-10 text-white md:flex-row md:items-center md:justify-between md:p-14">
+          <div>
+            <h2 className="text-3xl font-semibold md:text-4xl">{title}</h2>
+            <p className="mt-3 max-w-2xl text-lg text-primary-100">{text}</p>
+          </div>
+          <Link
+            href={href}
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-secondary-500 px-7 py-3 font-semibold text-primary-900 transition-colors hover:bg-secondary-400"
+          >
+            {cta} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <Link
-          href={href}
-          className="shrink-0 rounded-full bg-white px-8 py-3 font-semibold text-primary-700 transition hover:bg-primary-50"
-        >
-          {cta}
-        </Link>
       </div>
     </section>
   );
