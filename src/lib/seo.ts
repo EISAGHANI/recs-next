@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { COMPANY, COUNTRIES } from '@/content';
+import { COMPANY } from '@/content';
 
 type SiteEnv = {
   NODE_ENV?: string;
@@ -43,26 +43,30 @@ export function pageMetadata({ title, description, path }: { title: string; desc
       title,
       description,
       url: `${SITE_URL}${path}`,
-      siteName: COMPANY.name,
+      siteName: COMPANY.shortName,
       type: 'website',
     },
   };
 }
+
+const COUNTRY_CODES: Record<string, string> = { Pakistan: 'PK', Kenya: 'KE' };
 
 export function organizationJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: COMPANY.name,
+    alternateName: COMPANY.shortName,
     url: SITE_URL,
+    logo: `${SITE_URL}/recs-logo.png`,
     email: COMPANY.email,
-    description: COMPANY.description,
-    address: {
+    telephone: COMPANY.phones,
+    description: COMPANY.strapline,
+    address: COMPANY.offices.map((o) => ({
       '@type': 'PostalAddress',
-      streetAddress: '69 Chitimukulu Road, PHI',
-      addressLocality: 'Lusaka',
-      addressCountry: 'ZM',
-    },
-    areaServed: COUNTRIES.map((c) => c.name),
+      streetAddress: o.address,
+      addressLocality: o.city,
+      addressCountry: COUNTRY_CODES[o.country] ?? o.country,
+    })),
   };
 }

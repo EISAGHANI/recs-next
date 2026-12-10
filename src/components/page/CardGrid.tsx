@@ -2,31 +2,48 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Activity,
+  Apple,
   ArrowRight,
   BarChart3,
-  ClipboardCheck,
+  ClipboardList,
+  CloudRain,
   Database,
+  Droplet,
+  FlaskConical,
   GraduationCap,
   HeartPulse,
-  Search,
-  Sprout,
-  TrendingUp,
-  Wrench,
+  Landmark,
+  Scale,
+  ShieldCheck,
+  Smartphone,
+  Store,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
-import type { IconName, ImageRef } from '@/content/types';
+import type { IconName } from '@/content/types';
+
+export interface ImageRef {
+  src: string;
+  alt: string;
+}
 
 const ICONS: Record<IconName, LucideIcon> = {
-  search: Search,
-  database: Database,
-  'bar-chart': BarChart3,
+  'clipboard-list': ClipboardList,
+  store: Store,
+  landmark: Landmark,
   activity: Activity,
-  wrench: Wrench,
-  'clipboard-check': ClipboardCheck,
-  'heart-pulse': HeartPulse,
+  flask: FlaskConical,
+  database: Database,
+  'shield-check': ShieldCheck,
+  smartphone: Smartphone,
   'graduation-cap': GraduationCap,
-  sprout: Sprout,
-  'trending-up': TrendingUp,
+  'heart-pulse': HeartPulse,
+  apple: Apple,
+  droplet: Droplet,
+  'bar-chart': BarChart3,
+  scale: Scale,
+  users: Users,
+  'cloud-rain': CloudRain,
 };
 
 export function iconFor(name: IconName): LucideIcon {

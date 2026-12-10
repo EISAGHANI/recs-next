@@ -27,7 +27,7 @@ describe('Navigation (desktop)', () => {
     toggle.focus();
     await user.keyboard('{Enter}');
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('link', { name: 'Health' })).toHaveAttribute('href', '/sectors/health');
+    expect(screen.getByRole('link', { name: 'Health' })).toHaveAttribute('href', '/sectors#health');
 
     await user.keyboard('{Escape}');
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -35,9 +35,9 @@ describe('Navigation (desktop)', () => {
   });
 
   it('marks the active section, including nested pages', () => {
-    pathname = '/services/data-collection';
+    pathname = '/countries/kenya';
     render(<Navigation />);
-    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Countries' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
   });
 });
@@ -50,7 +50,7 @@ describe('Navigation (mobile)', () => {
     await user.click(screen.getByRole('button', { name: /sectors menu/i }));
     await user.click(screen.getByRole('button', { name: /countries menu/i }));
     const nav = screen.getByRole('navigation');
-    for (const name of ['Health', 'Education', 'Agriculture', 'Development', 'Zambia', 'Kenya', 'Rwanda', 'Zimbabwe']) {
+    for (const name of ['Health', 'Education', 'Water, Sanitation and Hygiene', 'Climate and Disaster Resilience', 'Pakistan', 'Kenya']) {
       expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
     }
     await user.click(within(nav).getByRole('link', { name: 'Kenya' }));

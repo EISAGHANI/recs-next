@@ -1,4 +1,4 @@
-import { EmailNotConfiguredError, EmailSendError, sendContactEmail } from '@/lib/email';
+import { EmailNotConfiguredError, EmailSendError, sendContactEmail, sendEmail } from '@/lib/email';
 import type { ContactMessage } from '@/lib/contact';
 
 const msg: ContactMessage = {
@@ -7,7 +7,7 @@ const msg: ContactMessage = {
   subject: 'Baseline survey',
   message: 'We need a baseline survey.',
 };
-const env = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'Website <web@recsr.com>' };
+const env = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'Website <web@recs.network>' };
 
 describe('sendContactEmail', () => {
   it('posts to Resend with reply_to and text body', async () => {
@@ -19,7 +19,7 @@ describe('sendContactEmail', () => {
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer test-key');
     const body = JSON.parse(init.body as string);
     expect(body.reply_to).toBe(msg.email);
-    expect(body.to).toBe('info@RECSr.com');
+    expect(body.to).toBe('info@recs.network');
     expect(body.from).toBe(env.CONTACT_FROM_EMAIL);
     expect(body.subject).toBe('Website enquiry: Baseline survey');
     expect(body.text).toContain('Jane Banda');
@@ -29,9 +29,9 @@ describe('sendContactEmail', () => {
 
   it('uses CONTACT_TO_EMAIL when set', async () => {
     const fetchImpl = vi.fn(async () => new Response('{}', { status: 200 }));
-    await sendContactEmail(msg, { fetchImpl, env: { ...env, CONTACT_TO_EMAIL: 'team@recsr.com' } });
+    await sendContactEmail(msg, { fetchImpl, env: { ...env, CONTACT_TO_EMAIL: 'team@recs.network' } });
     const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
-    expect(JSON.parse(init.body as string).to).toBe('team@recsr.com');
+    expect(JSON.parse(init.body as string).to).toBe('team@recs.network');
   });
 
   it('throws EmailNotConfiguredError without key', async () => {
@@ -43,6 +43,25 @@ describe('sendContactEmail', () => {
       sendContactEmail(msg, { fetchImpl, env: { RESEND_API_KEY: 'k' } }),
     ).rejects.toBeInstanceOf(EmailNotConfiguredError);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('handles a quick enquiry without a name', async () => {
+    const fetchImpl = vi.fn(async () => new Response('{}', { status: 200 }));
+    await sendContactEmail({ email: 'a@b.org', subject: 'Website enquiry', message: 'Hello there, RECS.' }, { fetchImpl, env });
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string).text).toContain('Name: —');
+  });
+
+  it('sends attachments as base64 via sendEmail', async () => {
+    const fetchImpl = vi.fn(async () => new Response('{}', { status: 200 }));
+    await sendEmail(
+      { subject: 'Roster', text: 'body', replyTo: 'a@b.org', attachments: [{ filename: 'cv.pdf', content: Buffer.from('PDF') }] },
+      { fetchImpl, env },
+    );
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const body = JSON.parse(init.body as string);
+    expect(body.to).toBe('info@recs.network');
+    expect(body.attachments).toEqual([{ filename: 'cv.pdf', content: Buffer.from('PDF').toString('base64') }]);
   });
 
   it('throws EmailSendError on 500', async () => {

@@ -21,7 +21,7 @@ const FIELDS: {
 }[] = [
   { name: 'name', label: 'Full Name', type: 'text', required: true, placeholder: 'Your name', autoComplete: 'name' },
   { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'you@organisation.org', autoComplete: 'email' },
-  { name: 'phone', label: 'Phone Number', type: 'tel', required: false, placeholder: '+260 …', autoComplete: 'tel' },
+  { name: 'phone', label: 'Phone Number', type: 'tel', required: false, placeholder: '+92 …', autoComplete: 'tel' },
   { name: 'subject', label: 'Subject', type: 'text', required: true, placeholder: 'How can we help?' },
   { name: 'message', label: 'Message', type: 'textarea', required: true, placeholder: 'Tell us about your project or enquiry…' },
 ];

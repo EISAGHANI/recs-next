@@ -11,10 +11,10 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${COMPANY.name} | ${COMPANY.tagline}`,
-    template: `%s | ${COMPANY.name}`,
+    default: `${COMPANY.shortName} | ${COMPANY.tagline}`,
+    template: `%s | ${COMPANY.shortName}`,
   },
-  description: COMPANY.description,
+  description: COMPANY.strapline,
 };
 
 export default function RootLayout({

@@ -1,79 +1,74 @@
-import { render, screen } from '@testing-library/react';
-import ApproachSection from '@/components/home/ApproachSection';
-import CountriesSection from '@/components/home/CountriesSection';
-import ServicesSection from '@/components/home/ServicesSection';
+import { render, screen, within } from '@testing-library/react';
 import AboutSection from '@/components/home/AboutSection';
+import CountriesSection from '@/components/home/CountriesSection';
 import HeroSection from '@/components/home/HeroSection';
-import ImpactSection from '@/components/home/ImpactSection';
 import PartnersSection from '@/components/home/PartnersSection';
-import PublicationsSection from '@/components/home/PublicationsSection';
 import SectorsSection from '@/components/home/SectorsSection';
+import ServicesSection from '@/components/home/ServicesSection';
 import TeamSection from '@/components/home/TeamSection';
-import { ARTICLES, COUNTRIES, PARTNERS, PRINCIPLES, SERVICES, STATS, TEAM } from '@/content';
+import ValuesSection from '@/components/home/ValuesSection';
+import { COMPANY, PARTNERS, SECTORS, SERVICES } from '@/content';
 
 describe('home sections', () => {
-  it('hero has exactly one h1 and links to /about', () => {
+  it('hero shows the brief headline as the only h1, with the strapline and calls to action', () => {
     render(<HeroSection />);
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    for (const link of screen.getAllByRole('link', { name: /about us/i })) {
-      expect(link).toHaveAttribute('href', '/about');
-    }
+    const h1s = screen.getAllByRole('heading', { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent('Turning Evidence into Action');
+    expect(screen.getByText(COMPANY.strapline)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /our services/i })).toHaveAttribute('href', '/services');
+    expect(screen.getByRole('link', { name: /talk to us/i })).toHaveAttribute('href', '/contact');
   });
 
-  it('about section has no video embed and links to /about', () => {
-    const { container } = render(<AboutSection />);
-    expect(container.querySelector('iframe')).toBeNull();
-    expect(screen.queryByRole('button', { name: /play video/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /more about us/i })).toHaveAttribute('href', '/about');
+  it('intro shows the three intro paragraphs and links to /about', () => {
+    render(<AboutSection />);
+    for (const p of COMPANY.intro) expect(screen.getByText(p)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /about recs/i })).toHaveAttribute('href', '/about');
   });
 
-  it('sectors section links every sector and no missing PDF', () => {
-    render(<SectorsSection />);
-    for (const href of ['/sectors/health', '/sectors/education', '/sectors/agriculture', '/sectors/development']) {
-      expect(screen.getAllByRole('link').some((l) => l.getAttribute('href') === href)).toBe(true);
-    }
-    expect(screen.queryByText(/company profile/i)).not.toBeInTheDocument();
-  });
-
-  it('publications show at most the 3 latest articles linking to /blog/<slug>', () => {
-    const { container } = render(<PublicationsSection />);
-    if (ARTICLES.length === 0) {
-      expect(container).toBeEmptyDOMElement();
-      return;
-    }
-    for (const a of ARTICLES.slice(0, 3)) {
-      expect(screen.getByRole('link', { name: new RegExp(a.title) })).toHaveAttribute('href', `/blog/${a.slug}`);
-    }
-    for (const a of ARTICLES.slice(3)) expect(screen.queryByText(a.title)).not.toBeInTheDocument();
-  });
-
-  it.each([
-    ['TeamSection', TeamSection, TEAM],
-    ['PartnersSection', PartnersSection, PARTNERS],
-    ['ImpactSection', ImpactSection, STATS],
-  ] as const)('%s renders nothing while its content list is empty', (_name, Section, list) => {
-    expect(list).toHaveLength(0);
-    const { container } = render(<Section />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  it('services section links every service page', () => {
+  it('services section shows all eight services with their descriptions', () => {
     render(<ServicesSection />);
+    expect(screen.getByRole('heading', { name: 'Our Services' })).toBeInTheDocument();
     for (const s of SERVICES) {
-      expect(screen.getByRole('link', { name: new RegExp(s.title) })).toHaveAttribute('href', `/services/${s.slug}`);
+      const card = screen.getByRole('heading', { name: s.title }).closest('li')!;
+      expect(within(card).getByText(s.description)).toBeInTheDocument();
+      expect(within(card).getByRole('link')).toHaveAttribute('href', `/services#${s.slug}`);
     }
   });
 
-  it('countries section links every country without invented project counts', () => {
+  it('sectors section shows all eight sectors', () => {
+    render(<SectorsSection />);
+    expect(screen.getByRole('heading', { name: 'Our Sector Expertise' })).toBeInTheDocument();
+    for (const s of SECTORS) {
+      expect(screen.getByRole('heading', { name: s.title })).toBeInTheDocument();
+      expect(screen.getByText(s.description)).toBeInTheDocument();
+    }
+  });
+
+  it('values section shows vision, values and commitment', () => {
+    render(<ValuesSection />);
+    expect(screen.getByText(COMPANY.vision)).toBeInTheDocument();
+    expect(screen.getByText(COMPANY.values)).toBeInTheDocument();
+    expect(screen.getByText(COMPANY.commitment)).toBeInTheDocument();
+  });
+
+  it('partners section lists all ten partners', () => {
+    render(<PartnersSection />);
+    expect(screen.getByRole('heading', { name: 'Organisations we work with' })).toBeInTheDocument();
+    for (const p of PARTNERS) expect(screen.getByText(p.name)).toBeInTheDocument();
+  });
+
+  it('team section introduces the founder and links to the team page', () => {
+    render(<TeamSection />);
+    expect(screen.getByText('Imtiaz Ayub')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /meet the team/i })).toHaveAttribute('href', '/team');
+  });
+
+  it('countries section links both offices', () => {
     render(<CountriesSection />);
-    for (const c of COUNTRIES) {
-      expect(screen.getByRole('link', { name: new RegExp(c.name) })).toHaveAttribute('href', `/countries/${c.slug}`);
-    }
-    expect(screen.queryByText(/active projects/i)).not.toBeInTheDocument();
-  });
-
-  it('approach section shows every principle', () => {
-    render(<ApproachSection />);
-    for (const p of PRINCIPLES) expect(screen.getByText(p.title)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /pakistan/i })).toHaveAttribute('href', '/countries/pakistan');
+    expect(screen.getByRole('link', { name: /kenya/i })).toHaveAttribute('href', '/countries/kenya');
+    expect(screen.getByText(/Islamabad/)).toBeInTheDocument();
+    expect(screen.getByText(/Nairobi/)).toBeInTheDocument();
   });
 });

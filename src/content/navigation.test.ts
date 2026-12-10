@@ -1,23 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ARTICLES, COUNTRIES, FOOTER_GROUPS, NAVIGATION, SECTORS, SERVICES } from '@/content';
+import { COUNTRIES, FOOTER_GROUPS, NAVIGATION, SECTORS, SERVICES } from '@/content';
 import type { NavItem } from '@/content/types';
 
 const root = path.resolve(__dirname, '../..');
 const app = path.join(root, 'src/app');
 
-const dynamic: Record<string, string[]> = {
-  services: SERVICES.map((s) => s.slug),
-  sectors: SECTORS.map((s) => s.slug),
-  countries: COUNTRIES.map((c) => c.slug),
-  blog: ARTICLES.map((a) => a.slug),
+const anchors: Record<string, string[]> = {
+  '/services': SERVICES.map((s) => s.slug),
+  '/sectors': SECTORS.map((s) => s.slug),
 };
 
 function routeExists(href: string): boolean {
-  if (href === '/') return fs.existsSync(path.join(app, 'page.tsx'));
-  if (fs.existsSync(path.join(app, href, 'page.tsx'))) return true;
-  const m = href.match(/^\/(services|sectors|countries|blog)\/([^/]+)$/);
-  return Boolean(m && dynamic[m[1]].includes(m[2]) && fs.existsSync(path.join(app, m[1], '[slug]', 'page.tsx')));
+  const [pathname, hash] = href.split('#');
+  if (hash !== undefined && !anchors[pathname]?.includes(hash)) return false;
+  if (pathname === '/') return fs.existsSync(path.join(app, 'page.tsx'));
+  if (fs.existsSync(path.join(app, pathname, 'page.tsx'))) return true;
+  const m = pathname.match(/^\/countries\/([^/]+)$/);
+  return Boolean(m && COUNTRIES.some((c) => c.slug === m[1]) && fs.existsSync(path.join(app, 'countries', '[slug]', 'page.tsx')));
 }
 
 const flatten = (items: NavItem[]): NavItem[] => items.flatMap((i) => [i, ...flatten(i.children ?? [])]);

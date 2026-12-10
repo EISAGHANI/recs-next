@@ -1,12 +1,12 @@
 import { generateMetadata, generateStaticParams } from './[slug]/page';
 
 describe('/countries/[slug]', () => {
-  it('generateStaticParams returns the 4 country slugs', () => {
-    expect(generateStaticParams().map((p) => p.slug)).toEqual(['zambia', 'kenya', 'rwanda', 'zimbabwe']);
+  it('generateStaticParams returns Pakistan and Kenya', () => {
+    expect(generateStaticParams().map((p) => p.slug)).toEqual(['pakistan', 'kenya']);
   });
 
   it('generateMetadata uses the country name', async () => {
-    const meta = await generateMetadata({ params: Promise.resolve({ slug: 'zambia' }) });
-    expect(meta.title).toBe('Zambia');
+    const meta = await generateMetadata({ params: Promise.resolve({ slug: 'kenya' }) });
+    expect(meta.title).toBe('Kenya');
   });
 });

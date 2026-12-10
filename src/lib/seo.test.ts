@@ -14,17 +14,23 @@ describe('seo', () => {
       title: 'Services',
       description: 'What we do',
       url: `${SITE_URL}/services`,
-      siteName: 'RECS Research',
+      siteName: 'RECS',
       type: 'website',
     });
   });
 
-  it('organizationJsonLd lists all four countries', () => {
+  it('organizationJsonLd describes RECS with both offices and phones', () => {
     const ld = organizationJsonLd();
     expect(ld['@type']).toBe('Organization');
+    expect(ld.name).toBe('Research Evaluation and Consultancy Services');
+    expect(ld.alternateName).toBe('RECS');
     expect(ld.url).toBe(SITE_URL);
-    expect(ld.areaServed).toEqual(['Zambia', 'Kenya', 'Rwanda', 'Zimbabwe']);
-    expect(ld.address).toMatchObject({ addressLocality: 'Lusaka', addressCountry: 'ZM' });
+    expect(ld.email).toBe('info@recs.network');
+    expect(ld.telephone).toEqual(['+92 345 5002237', '+92 305 5502674']);
+    expect(ld.address).toEqual([
+      expect.objectContaining({ addressLocality: 'Islamabad', addressCountry: 'PK' }),
+      expect.objectContaining({ addressLocality: 'Nairobi', addressCountry: 'KE' }),
+    ]);
   });
 
   describe('resolveSiteUrl', () => {

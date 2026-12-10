@@ -78,3 +78,6 @@ export function formatMonthYear(isoDate: string): string {
     timeZone: 'UTC',
   });
 }
+
+/** `tel:` link for a displayed phone number: keeps digits and a leading plus only. */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;

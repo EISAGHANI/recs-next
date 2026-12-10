@@ -3,16 +3,22 @@ import CardGrid, { iconFor } from '@/components/page/CardGrid';
 import type { IconName } from '@/content/types';
 
 const ICONS: IconName[] = [
-  'search',
-  'database',
-  'bar-chart',
+  'clipboard-list',
+  'store',
+  'landmark',
   'activity',
-  'wrench',
-  'clipboard-check',
-  'heart-pulse',
+  'flask',
+  'database',
+  'shield-check',
+  'smartphone',
   'graduation-cap',
-  'sprout',
-  'trending-up',
+  'heart-pulse',
+  'apple',
+  'droplet',
+  'bar-chart',
+  'scale',
+  'users',
+  'cloud-rain',
 ];
 
 describe('CardGrid', () => {
@@ -20,7 +26,7 @@ describe('CardGrid', () => {
     render(
       <CardGrid
         items={[
-          { href: '/services/a', title: 'Alpha', summary: 'First', icon: 'search' },
+          { href: '/services/a', title: 'Alpha', summary: 'First', icon: 'database' },
           { href: '/services/b', title: 'Beta', summary: 'Second', image: { src: '/x.jpg', alt: 'An image' } },
         ]}
       />,

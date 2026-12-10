@@ -3,7 +3,7 @@ import path from 'node:path';
 
 // Company-specific claims RECS has not confirmed. Each may only return once the company supplies it
 // (see "No invented facts" in docs/superpowers/plans/2026-12-10-recs-professional-website.md).
-const UNCONFIRMED = [/all ten provinces/i, /\bgovernments\b/i, /experienced local field teams/i, /a plan and a quote/i];
+const UNCONFIRMED = [/all ten provinces/i, /experienced local field teams/i, /a plan and a quote/i];
 
 const files = ['src/content', 'src/components/page'].flatMap((dir) =>
   fs

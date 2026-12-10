@@ -1,35 +1,27 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { TEAM } from '@/content';
+import { ArrowRight } from 'lucide-react';
+import { TEAM_INTRO, teamFor } from '@/content';
 
 export default function TeamSection() {
-  if (TEAM.length === 0) return null;
-
+  const founder = teamFor('leadership')[0];
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto max-w-6xl px-4">
-        <div className="mb-12 text-center">
+    <section className="bg-white py-20">
+      <div className="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2">
+        <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Our team</p>
-          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">Meet our leadership</h2>
-        </div>
-        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TEAM.slice(0, 4).map((m) => (
-            <li key={m.name} className="text-center">
-              {m.photo && (
-                <div className="relative mx-auto mb-4 aspect-square w-48 overflow-hidden rounded-full bg-gray-200">
-                  <Image src={m.photo.src} alt={m.photo.alt} fill sizes="192px" className="object-cover" />
-                </div>
-              )}
-              <h3 className="text-lg font-semibold text-gray-900">{m.name}</h3>
-              <p className="text-primary-700">{m.role}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 text-center">
-          <Link href="/about" className="font-semibold text-primary-700 hover:underline">
-            Meet the whole team
+          <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">Senior expertise, strong field skills</h2>
+          <p className="text-lg leading-relaxed text-gray-700">{TEAM_INTRO}</p>
+          <Link href="/team" className="mt-8 inline-flex items-center gap-2 font-semibold text-primary-700 hover:underline">
+            Meet the team <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
+        {founder && (
+          <figure className="rounded-2xl bg-primary-50 p-8">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary-700">{founder.role}</p>
+            <p className="mt-1 text-2xl font-bold text-gray-900">{founder.name}</p>
+            <p className="mt-4 leading-relaxed text-gray-700">{founder.bio}</p>
+          </figure>
+        )}
       </div>
     </section>
   );

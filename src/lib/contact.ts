@@ -1,5 +1,7 @@
+export const DEFAULT_SUBJECT = 'Website enquiry';
+
 export interface ContactMessage {
-  name: string;
+  name?: string;
   email: string;
   phone?: string;
   subject: string;
@@ -50,8 +52,9 @@ export function validateContact(input: unknown): ContactValidation {
 
   const { name: n, email: e, phone: p, subject: s, message: m } = CONTACT_LIMITS;
 
+  // Name and subject are optional so the compact enquiry box can send email + message only.
   if (name === null) errors.name = 'Please enter your name.';
-  else {
+  else if (name !== '') {
     const err = lengthError('Name', name, n.min, n.max);
     if (err) errors.name = err;
   }
@@ -65,7 +68,7 @@ export function validateContact(input: unknown): ContactValidation {
   }
 
   if (subject === null) errors.subject = 'Please enter a subject.';
-  else {
+  else if (subject !== '') {
     const err = lengthError('Subject', subject, s.min, s.max);
     if (err) errors.subject = err;
   }
@@ -81,10 +84,10 @@ export function validateContact(input: unknown): ContactValidation {
   return {
     ok: true,
     data: {
-      name: name!,
+      ...(name ? { name } : {}),
       email: email!,
       ...(phone ? { phone } : {}),
-      subject: subject!,
+      subject: subject || DEFAULT_SUBJECT,
       message: message!,
     },
     isBot: Boolean(honeypot),
