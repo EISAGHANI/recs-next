@@ -14,10 +14,11 @@ const valid = {
   message: 'We need a baseline survey in Eastern Province.',
 };
 
-function request(body: unknown, ip = '10.0.0.1') {
+function request(body: unknown, ip = '10.0.0.1', extraHeaders: Record<string, string> = {}) {
   return new Request('http://localhost/api/contact', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-forwarded-for': `${ip}, 172.16.0.1` },
+    // The proxy in front of the app appends the real client address as the last entry.
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': `203.0.113.99, ${ip}`, ...extraHeaders },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 }
@@ -76,6 +77,25 @@ describe('POST /api/contact', () => {
     for (let i = 0; i < 5; i++) expect((await POST(request(valid, '9.9.9.9') as never)).status).toBe(200);
     expect((await POST(request(valid, '9.9.9.9') as never)).status).toBe(429);
     expect((await POST(request(valid, '8.8.8.8') as never)).status).toBe(200);
+  });
+
+  it('ignores spoofed leading x-forwarded-for entries when rate limiting', async () => {
+    const { POST } = await loadRoute();
+    for (let i = 0; i < 5; i++) {
+      const spoofed = request(valid, '7.7.7.7', { 'x-forwarded-for': `10.0.0.${i}, 7.7.7.7` });
+      expect((await POST(spoofed as never)).status).toBe(200);
+    }
+    const sixth = request(valid, '7.7.7.7', { 'x-forwarded-for': '10.9.9.9, 7.7.7.7' });
+    expect((await POST(sixth as never)).status).toBe(429);
+  });
+
+  it('prefers x-real-ip set by the platform', async () => {
+    const { POST } = await loadRoute();
+    for (let i = 0; i < 5; i++) {
+      const r = request(valid, `1.1.1.${i}`, { 'x-real-ip': '6.6.6.6' });
+      expect((await POST(r as never)).status).toBe(200);
+    }
+    expect((await POST(request(valid, '1.1.1.9', { 'x-real-ip': '6.6.6.6' }) as never)).status).toBe(429);
   });
 
   it('returns 200 on success', async () => {

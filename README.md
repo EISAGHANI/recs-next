@@ -56,6 +56,15 @@ See `.env.example`.
 Without `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` the contact form shows visitors an error with the company
 email address instead of pretending the message was sent.
 
+## Deployment notes
+
+- The site is designed for Vercel, or any Node host behind a reverse proxy. The contact form limits each
+  visitor to 5 messages per 10 minutes, keyed on `x-real-ip`, or failing that the last `x-forwarded-for`
+  entry. Make sure your proxy sets one of them (for nginx: `proxy_set_header X-Real-IP $remote_addr;`).
+  The limit is kept in memory per server instance, so it slows casual abuse but isn't a firewall.
+- Set `NEXT_PUBLIC_SITE_URL` when building for production. The build fails without it (on Vercel the
+  production domain is used automatically).
+
 ## Scripts
 
 | Command | What it does |
