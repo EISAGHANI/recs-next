@@ -1,3 +1,4 @@
+import nodemailer from 'nodemailer';
 import { COMPANY } from '@/content';
 import type { ContactMessage } from '@/lib/contact';
 
@@ -15,9 +16,32 @@ export class EmailSendError extends Error {
   }
 }
 
-const RESEND_URL = 'https://api.resend.com/emails';
+/** Hostinger's outgoing mail server. Port 465 uses implicit TLS; 587 uses STARTTLS. */
+const DEFAULT_SMTP_HOST = 'smtp.hostinger.com';
+const DEFAULT_SMTP_PORT = 465;
 
-type SendOptions = { fetchImpl?: typeof fetch; env?: Record<string, string | undefined> };
+export interface SmtpConfig {
+  host: string;
+  port: number;
+  secure: boolean;
+  auth: { user: string; pass: string };
+}
+
+export interface MailMessage {
+  from: string;
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+  attachments?: { filename: string; content: Buffer }[];
+}
+
+export type Transport = { sendMail: (message: MailMessage) => Promise<unknown> };
+
+type SendOptions = {
+  env?: Record<string, string | undefined>;
+  createTransport?: (config: SmtpConfig) => Transport;
+};
 
 export interface OutgoingEmail {
   subject: string;
@@ -26,35 +50,51 @@ export interface OutgoingEmail {
   attachments?: { filename: string; content: Buffer }[];
 }
 
-/** Sends an email to the company inbox (CONTACT_TO_EMAIL, else COMPANY.email) through Resend. */
-export async function sendEmail(email: OutgoingEmail, opts: SendOptions = {}): Promise<void> {
-  const env = opts.env ?? process.env;
-  const fetchImpl = opts.fetchImpl ?? fetch;
-  const apiKey = env.RESEND_API_KEY;
-  const from = env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !from) throw new EmailNotConfiguredError();
+/** Reads SMTP settings from the environment. Throws EmailNotConfiguredError if credentials are missing. */
+export function smtpConfig(env: Record<string, string | undefined>): SmtpConfig {
+  const user = env.SMTP_USER;
+  const pass = env.SMTP_PASSWORD;
+  if (!user || !pass) throw new EmailNotConfiguredError();
+  const port = Number(env.SMTP_PORT) || DEFAULT_SMTP_PORT;
+  return {
+    host: env.SMTP_HOST || DEFAULT_SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  };
+}
 
-  const res = await fetchImpl(RESEND_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from,
-      to: env.CONTACT_TO_EMAIL || COMPANY.email,
-      reply_to: email.replyTo,
-      subject: email.subject,
-      text: email.text,
-      ...(email.attachments?.length
-        ? {
-            attachments: email.attachments.map((a) => ({
-              filename: a.filename,
-              content: a.content.toString('base64'),
-            })),
-          }
-        : {}),
-    }),
+const defaultCreateTransport = (config: SmtpConfig): Transport =>
+  nodemailer.createTransport({
+    ...config,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
   });
 
-  if (!res.ok) throw new EmailSendError(`Resend responded with status ${res.status}`);
+/**
+ * Sends an email to the company inbox (CONTACT_TO_EMAIL, else COMPANY.email) over SMTP.
+ * The sender is CONTACT_FROM_EMAIL, else the SMTP mailbox itself: Hostinger only accepts
+ * a From address that belongs to the authenticated mailbox.
+ */
+export async function sendEmail(email: OutgoingEmail, opts: SendOptions = {}): Promise<void> {
+  const env = opts.env ?? process.env;
+  const config = smtpConfig(env);
+  const transport = (opts.createTransport ?? defaultCreateTransport)(config);
+
+  try {
+    await transport.sendMail({
+      from: env.CONTACT_FROM_EMAIL || `RECS Website <${config.auth.user}>`,
+      to: env.CONTACT_TO_EMAIL || COMPANY.email,
+      replyTo: email.replyTo,
+      subject: email.subject,
+      text: email.text,
+      ...(email.attachments?.length ? { attachments: email.attachments } : {}),
+    });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new EmailSendError(`SMTP delivery failed: ${detail}`);
+  }
 }
 
 export async function sendContactEmail(msg: ContactMessage, opts: SendOptions = {}): Promise<void> {
