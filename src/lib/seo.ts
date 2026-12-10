@@ -23,7 +23,7 @@ export function resolveSiteUrl(env: SiteEnv): string {
   const vercel = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercel) return `https://${vercel.replace(/\/+$/, '')}`;
   if (env.NODE_ENV === 'production') {
-    throw new Error('NEXT_PUBLIC_SITE_URL is not set. Set it to the public site URL (e.g. https://recsr.com) before building.');
+    throw new Error('NEXT_PUBLIC_SITE_URL is not set. Set it to the public site URL (e.g. https://recs.network) before building.');
   }
   return 'http://localhost:3000';
 }

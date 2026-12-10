@@ -35,11 +35,11 @@ describe('seo', () => {
 
   describe('resolveSiteUrl', () => {
     it('uses NEXT_PUBLIC_SITE_URL without trailing slash', () => {
-      expect(resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://recsr.com/' })).toBe('https://recsr.com');
+      expect(resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'https://recs.network/' })).toBe('https://recs.network');
     });
 
     it('falls back to the Vercel production domain', () => {
-      expect(resolveSiteUrl({ NODE_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'recsr.com' })).toBe('https://recsr.com');
+      expect(resolveSiteUrl({ NODE_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'recs.network' })).toBe('https://recs.network');
     });
 
     it('uses localhost outside production', () => {
@@ -53,7 +53,7 @@ describe('seo', () => {
     });
 
     it('rejects a value that is not an absolute http(s) URL', () => {
-      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'recsr.com' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+      expect(() => resolveSiteUrl({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'recs.network' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
     });
   });
 });
