@@ -44,7 +44,7 @@ It lists every remaining placeholder with its file and line and fails until ther
 
 ## Forms
 
-All forms deliver by email to `info@recs.network` (or `CONTACT_TO_EMAIL`) through Resend:
+All forms deliver by email to `info@recs.network` (or `CONTACT_TO_EMAIL`) over SMTP through the Hostinger mailbox:
 
 - **Contact page** (`/contact`): full enquiry form.
 - **Enquiry box** in the footer of every page: email and "How can we help?" only.
@@ -58,12 +58,15 @@ See `.env.example`.
 
 | Variable | Purpose |
 |----------|---------|
-| `RESEND_API_KEY` | Secret key for [Resend](https://resend.com), which delivers enquiries and roster registrations |
-| `CONTACT_FROM_EMAIL` | Sender address on a domain verified in Resend, e.g. `RECS Website <website@recs.network>` |
+| `SMTP_USER` | Mailbox that sends the form emails, e.g. `website@recs.network` (Hostinger Email) |
+| `SMTP_PASSWORD` | Password for that mailbox. Secret |
+| `SMTP_HOST` | Optional, defaults to `smtp.hostinger.com` |
+| `SMTP_PORT` | Optional, defaults to `465` (TLS). `587` uses STARTTLS |
+| `CONTACT_FROM_EMAIL` | Optional sender, e.g. `RECS Website <website@recs.network>`. Must be the `SMTP_USER` mailbox or its alias. Defaults to `RECS Website <SMTP_USER>` |
 | `CONTACT_TO_EMAIL` | Inbox for enquiries (defaults to the company email) |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site, e.g. `https://recs.network`, used for canonical links, the sitemap and social previews |
 
-Without `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` the forms show visitors an error with the company
+Without `SMTP_USER` and `SMTP_PASSWORD` the forms show visitors an error with the company
 email address instead of pretending the message was sent.
 
 ## Deployment notes
@@ -74,6 +77,11 @@ email address instead of pretending the message was sent.
   The limit is kept in memory per server instance, so it slows casual abuse but isn't a firewall.
 - Set `NEXT_PUBLIC_SITE_URL` when building for production. The build fails without it (on Vercel the
   production domain is used automatically).
+- **Email on Vercel:** in the project's Settings > Environment Variables, add `SMTP_USER` (e.g.
+  `website@recs.network`) and `SMTP_PASSWORD` (mark it Sensitive) for Production and Preview, then redeploy.
+  Create that mailbox in Hostinger hPanel first (Emails > Email Accounts). `SMTP_HOST`, `SMTP_PORT` and
+  `CONTACT_FROM_EMAIL` only need setting to override the defaults. For good deliverability, make sure the
+  domain's SPF, DKIM and DMARC records in Hostinger DNS are set as hPanel recommends.
 
 ## Scripts
 
