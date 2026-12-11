@@ -36,3 +36,11 @@ export const FOOTER_GROUPS: { title: string; links: NavItem[] }[] = [
   { title: 'Services', links: serviceLinks },
   { title: 'Countries', links: countryLinks },
 ];
+
+export const PRIVACY_LINK: NavItem = { label: 'Privacy Policy', href: '/privacy' };
+
+/** Small developer credit in the footer's bottom-right corner. */
+export const SITE_CREDIT: { name: string; profiles: { network: 'github' | 'linkedin'; href: string }[] } = {
+  name: 'Eisa Ghani',
+  profiles: [{ network: 'github', href: 'https://github.com/EISAGHANI' }],
+};

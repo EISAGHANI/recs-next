@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/documents',
     '/careers',
     '/contact',
+    '/privacy',
   ];
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }));
 }

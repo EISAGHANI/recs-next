@@ -21,7 +21,7 @@ test('every sitemap URL renders with one h1 and no console errors', async ({ pag
   page.on('pageerror', (err) => errors.push(`${page.url()}: ${err.message}`));
 
   const paths = await sitemapPaths(request);
-  expect(paths.length).toBe(11);
+  expect(paths.length).toBe(12);
   for (const path of paths) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);

@@ -4,6 +4,7 @@ export * from './company';
 export * from './countries';
 export * from './documents';
 export * from './navigation';
+export * from './privacy';
 export * from './sectors';
 export * from './services';
 export * from './team';

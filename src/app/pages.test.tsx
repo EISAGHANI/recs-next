@@ -5,11 +5,30 @@ import SectorsPage from './sectors/page';
 import ServicesPage from './services/page';
 import TeamPage from './team/page';
 import DocumentsPage from './documents/page';
+import PrivacyPage from './privacy/page';
+import Footer from '@/components/layout/Footer';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PRIVACY_SECTIONS, SITE_CREDIT } from '@/content';
 import { ASSOCIATE_NETWORK, CAREERS_INTRO, COMPANY, DOCUMENTS, PARTNERS, SECTORS, SERVICES, TEAM } from '@/content';
 
 describe('pages', () => {
+  it('/privacy shows every policy section and the contact address', () => {
+    render(<PrivacyPage />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeInTheDocument();
+    for (const s of PRIVACY_SECTIONS) expect(screen.getByRole('heading', { name: s.title })).toBeInTheDocument();
+    expect(screen.getAllByText(/info@recs\.network/).length).toBeGreaterThan(0);
+  });
+
+  it('footer links the privacy policy and credits the developer', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
+    expect(screen.getByText(`Website by ${SITE_CREDIT.name}`)).toBeInTheDocument();
+    const gh = screen.getByRole('link', { name: `${SITE_CREDIT.name} on GitHub` });
+    expect(gh).toHaveAttribute('href', 'https://github.com/EISAGHANI');
+    expect(gh).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   it('/services lists every service with an anchor and the impact evaluation methods', () => {
     const { container } = render(<ServicesPage />);
     for (const s of SERVICES) {

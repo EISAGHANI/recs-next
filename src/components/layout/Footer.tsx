@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import SiteCredit from '@/components/layout/SiteCredit';
 import EnquiryBox from '@/components/ui/EnquiryBox';
 import { telHref } from '@/lib/utils';
-import { COMPANY, FOOTER_GROUPS } from '@/content';
+import { COMPANY, FOOTER_GROUPS, PRIVACY_LINK } from '@/content';
 
 
 export default function Footer() {
@@ -70,10 +71,14 @@ export default function Footer() {
             <EnquiryBox />
           </div>
         </div>
-        <div className="mt-10 border-t border-white/10 pt-8 text-center text-sm text-primary-100/70">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 text-center text-sm text-primary-100/70 md:flex-row md:items-center md:justify-between md:text-left">
           <p>
-            &copy; {new Date().getFullYear()} {COMPANY.name}. Registered in Pakistan and Kenya.
+            &copy; {new Date().getFullYear()} {COMPANY.name}. Registered in Pakistan and Kenya.{' '}
+            <Link href={PRIVACY_LINK.href} className="whitespace-nowrap underline-offset-4 hover:text-white hover:underline">
+              {PRIVACY_LINK.label}
+            </Link>
           </p>
+          <SiteCredit />
         </div>
       </div>
     </footer>
