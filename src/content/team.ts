@@ -17,7 +17,7 @@ export const TEAM: TeamMember[] = [
     group: 'leadership',
     name: 'Imtiaz Ayub',
     role: 'Founder and CEO',
-    bio: 'Imtiaz is an economist and MEAL specialist with over 23 years of experience. He has led more than 50 evaluations for FCDO, USAID, the EU, the World Bank, Global Affairs Canada, UNICEF and UNHCR. His strength is rigorous design: mixed methods, propensity score matching and difference-in-differences. He has worked in Pakistan, Kenya, Ethiopia, Zimbabwe, Sri Lanka, Nepal and the UK. He is also certified by Oracle Corporation, USA.',
+    bio: 'Imtiaz Ayub is an economist and senior research, evaluation and development specialist with more than 23 years of experience leading complex research, programme evaluations and evidence-based policy assessments. He has contributed to over 50 evaluation and research assignments for international development partners including FCDO, USAID, the European Union, the World Bank, Global Affairs Canada, UNICEF and UNHCR. His core expertise is in evaluation design, impact assessment and applied econometric analysis, with a focus on quasi-experimental methods, mixed-methods research, propensity score matching and difference-in-differences estimation. He has a strong track record of turning complex data and research findings into evidence that shapes policy, improves programme effectiveness and guides development decisions. His work spans Pakistan, Kenya, Ethiopia, Zimbabwe, Sri Lanka, Nepal and the United Kingdom, across a wide range of development sectors and institutional settings. He is also an Oracle Certified Professional (OCP).',
     education: 'M.Sc. (Hons) Economics, Agricultural University Peshawar',
   },
   {
