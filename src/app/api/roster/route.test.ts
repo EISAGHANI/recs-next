@@ -16,6 +16,7 @@ const fields: Record<string, string> = {
   languages: 'Urdu, Pashto, English',
   role: 'Enumerator',
   experience: '4',
+  summary: 'Enumerator with four years of household survey work in Swat.',
 };
 
 function request(overrides: Record<string, string> = {}, cv: File | null = new File(['%PDF-1.4'], 'amina-cv.pdf'), ip = '10.0.0.1') {
@@ -47,6 +48,7 @@ describe('POST /api/roster', () => {
     expect(email.replyTo).toBe('amina@example.org');
     expect(email.text).toContain('Swat, Khyber Pakhtunkhwa');
     expect(email.text).toContain('Urdu, Pashto, English');
+    expect(email.text).toContain('Summary of profile:\nEnumerator with four years of household survey work in Swat.');
     expect(email.attachments[0].filename).toBe('amina-cv.pdf');
     expect(email.attachments[0].content.toString()).toBe('%PDF-1.4');
   });

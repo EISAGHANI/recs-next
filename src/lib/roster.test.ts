@@ -8,6 +8,7 @@ const fields = {
   languages: 'Urdu, Pashto, English',
   role: 'Enumerator',
   experience: '4',
+  summary: 'Enumerator with four years of household survey work in Swat.',
 };
 const cv = { name: 'amina-cv.pdf', size: 120_000 };
 
@@ -26,7 +27,7 @@ describe('validateRoster', () => {
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(Object.keys(r.errors).sort()).toEqual(
-      ['cv', 'email', 'experience', 'languages', 'location', 'name', 'phone', 'role'].sort(),
+      ['cv', 'email', 'experience', 'languages', 'location', 'name', 'phone', 'role', 'summary'].sort(),
     );
   });
 
@@ -41,6 +42,14 @@ describe('validateRoster', () => {
     for (const experience of ['-1', '2.5', 'ten', '61']) {
       const r = validateRoster({ ...fields, experience }, cv);
       expect(r.ok).toBe(false);
+    }
+  });
+
+  it('rejects a profile summary that is too short or too long', () => {
+    for (const summary of ['short', 'x'.repeat(ROSTER_LIMITS.summary.max + 1)]) {
+      const r = validateRoster({ ...fields, summary }, cv);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errors.summary).toBeDefined();
     }
   });
 

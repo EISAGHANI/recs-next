@@ -3,13 +3,13 @@
 import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { COMPANY } from '@/content';
-import { ROSTER_ROLES, type RosterErrors, type RosterField } from '@/lib/roster';
+import { ROSTER_LIMITS, ROSTER_ROLES, type RosterErrors, type RosterField } from '@/lib/roster';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'invalid';
 
 const FIELDS: {
-  name: Exclude<RosterField, 'cv' | 'role'>;
+  name: Exclude<RosterField, 'cv' | 'role' | 'summary'>;
   label: string;
   type: 'text' | 'email' | 'tel' | 'number';
   autoComplete?: string;
@@ -118,6 +118,24 @@ export default function RosterForm() {
             ))}
           </select>
           {errorText('role')}
+        </div>
+        <div className="md:col-span-2">
+          {label('summary', 'Summary of your profile')}
+          <textarea
+            id="roster-summary"
+            name="summary"
+            required
+            rows={5}
+            minLength={ROSTER_LIMITS.summary.min}
+            maxLength={ROSTER_LIMITS.summary.max}
+            placeholder="A few lines on your background, key skills and the kind of studies you have worked on."
+            {...describe('summary')}
+            className={cn(inputClass(Boolean(errors.summary)), 'resize-y')}
+          />
+          <p className="mt-1 text-sm text-gray-500">
+            {ROSTER_LIMITS.summary.min}–{ROSTER_LIMITS.summary.max} characters.
+          </p>
+          {errorText('summary')}
         </div>
         <div className="md:col-span-2">
           {label('cv', 'Upload your CV')}

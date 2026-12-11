@@ -13,6 +13,7 @@ export const ROSTER_LIMITS = {
   phone: { max: 30 },
   email: { max: 254 },
   experience: { max: 60 },
+  summary: { min: 20, max: 2000 },
   cvMaxBytes: 4 * 1024 * 1024, // under Vercel's 4.5 MB request body limit
   cvExtensions: ['pdf', 'doc', 'docx'],
 } as const;
@@ -25,6 +26,7 @@ export interface RosterApplication {
   languages: string;
   role: RosterRole;
   experience: number;
+  summary: string;
 }
 
 export type RosterField = keyof RosterApplication | 'cv';
@@ -44,7 +46,7 @@ export function validateRoster(
   cv: { name: string; size: number } | null,
 ): RosterValidation {
   const errors: RosterErrors = {};
-  const { text, phone: pl, email: el, experience: xl } = ROSTER_LIMITS;
+  const { text, phone: pl, email: el, experience: xl, summary: sl } = ROSTER_LIMITS;
 
   const name = str(fields.name);
   const phone = str(fields.phone);
@@ -53,6 +55,7 @@ export function validateRoster(
   const languages = str(fields.languages);
   const role = str(fields.role);
   const experienceRaw = str(fields.experience);
+  const summary = str(fields.summary);
 
   const textField = (value: string, label: string): string | undefined =>
     value.length < text.min || value.length > text.max
@@ -76,6 +79,10 @@ export function validateRoster(
     errors.experience = `Please enter whole years of experience (0–${xl.max}).`;
   }
 
+  if (summary.length < sl.min || summary.length > sl.max) {
+    errors.summary = `Please write a short summary of your profile (${sl.min}–${sl.max} characters).`;
+  }
+
   const ext = cv?.name.split('.').pop()?.toLowerCase() ?? '';
   if (!cv || cv.size === 0) errors.cv = 'Please attach your CV.';
   else if (!(ROSTER_LIMITS.cvExtensions as readonly string[]).includes(ext)) {
@@ -86,7 +93,7 @@ export function validateRoster(
 
   return {
     ok: true,
-    data: { name, phone, email, location, languages, role: role as RosterRole, experience },
+    data: { name, phone, email, location, languages, role: role as RosterRole, experience, summary },
     isBot: Boolean(str(fields.website)),
   };
 }

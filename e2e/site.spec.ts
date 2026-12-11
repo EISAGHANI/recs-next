@@ -127,12 +127,14 @@ test('roster form uploads a CV', async ({ page }) => {
   await form.getByLabel('Languages spoken').fill('Urdu, Pashto');
   await form.getByLabel('Role').selectOption('Enumerator');
   await form.getByLabel('Years of experience').fill('4');
+  await form.getByLabel('Summary of your profile').fill('Enumerator with four years of household survey work in Swat.');
   await form.getByLabel('Upload your CV').setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') });
   await form.getByRole('button', { name: 'Register' }).click();
   await expect(form.getByRole('status')).toContainText('Thank you for registering');
   expect(contentType).toContain('multipart/form-data');
   expect(body).toContain('filename="cv.pdf"');
   expect(body).toContain('Amina Khan');
+  expect(body).toContain('household survey work in Swat');
 });
 
 test('roster API rejects a registration without a CV', async ({ request }) => {

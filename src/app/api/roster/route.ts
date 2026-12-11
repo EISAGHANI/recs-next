@@ -47,6 +47,9 @@ export async function POST(request: Request) {
     `Role: ${a.role}`,
     `Years of experience: ${a.experience}`,
     '',
+    'Summary of profile:',
+    a.summary,
+    '',
     'CV attached.',
   ].join('\n');
 

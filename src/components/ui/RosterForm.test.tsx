@@ -8,6 +8,8 @@ function mockFetch(status: number, body: unknown) {
   return fn;
 }
 
+const SUMMARY = 'Enumerator with four years of household survey work in Swat.';
+
 async function fill(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/full name/i), 'Amina Khan');
   await user.type(screen.getByLabelText(/phone/i), '+92 300 1234567');
@@ -16,6 +18,7 @@ async function fill(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText(/languages spoken/i), 'Urdu, Pashto');
   await user.selectOptions(screen.getByLabelText(/role/i), 'Enumerator');
   await user.type(screen.getByLabelText(/years of experience/i), '4');
+  await user.type(screen.getByLabelText(/summary of your profile/i), SUMMARY);
   await user.upload(screen.getByLabelText(/upload your cv/i), new File(['%PDF'], 'cv.pdf', { type: 'application/pdf' }));
 }
 
@@ -37,6 +40,7 @@ describe('RosterForm', () => {
     const body = init.body as FormData;
     expect(body.get('name')).toBe('Amina Khan');
     expect(body.get('role')).toBe('Enumerator');
+    expect(body.get('summary')).toBe(SUMMARY);
     expect((body.get('cv') as File).name).toBe('cv.pdf');
   });
 
