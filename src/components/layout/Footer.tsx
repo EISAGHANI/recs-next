@@ -8,7 +8,7 @@ import { COMPANY, FOOTER_GROUPS } from '@/content';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-primary-900 text-white">
       <div className="container mx-auto px-4 py-12">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -18,8 +18,8 @@ export default function Footer() {
               </span>
               <p className="text-lg font-bold leading-tight">{COMPANY.name}</p>
             </div>
-            <p className="mt-3 text-gray-400">{COMPANY.tagline}</p>
-            <ul className="mt-6 space-y-3 text-gray-300">
+            <p className="mt-3 text-primary-100/70">{COMPANY.tagline}</p>
+            <ul className="mt-6 space-y-3 text-primary-100/90">
               {COMPANY.offices.map((o) => (
                 <li key={o.country} className="flex items-start gap-3">
                   <MapPin size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm">
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="text-gray-400 hover:text-white">
+                      <Link href={link.href} className="text-primary-100/70 hover:text-white">
                         {link.label}
                       </Link>
                     </li>
@@ -70,7 +70,7 @@ export default function Footer() {
             <EnquiryBox />
           </div>
         </div>
-        <div className="mt-10 border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+        <div className="mt-10 border-t border-white/10 pt-8 text-center text-sm text-primary-100/70">
           <p>
             &copy; {new Date().getFullYear()} {COMPANY.name}. Registered in Pakistan and Kenya.
           </p>

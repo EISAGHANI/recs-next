@@ -22,12 +22,14 @@ export default function SectorsSection() {
   const left = SECTORS.slice(0, half);
   const right = SECTORS.slice(half);
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="container mx-auto max-w-7xl px-4">
-        <div className="mb-14 text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Where we add value</p>
-          <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Our Sector Expertise</h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-600">{SECTORS_INTRO}</p>
+    <section className="border-t border-gray-200 bg-white py-20 md:py-28">
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">Where we add value</p>
+            <h2 className="section-title">Our Sector Expertise</h2>
+          </div>
+          <p className="max-w-md text-lg text-gray-600">{SECTORS_INTRO}</p>
         </div>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_minmax(0,20rem)_1fr] lg:gap-12">
           <ul className="space-y-10">

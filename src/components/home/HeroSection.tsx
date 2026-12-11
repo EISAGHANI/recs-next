@@ -4,31 +4,30 @@ import { COMPANY } from '@/content';
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-600 pt-16 text-white">
-      {/* Decorative squares echoing the RECS logo */}
-      <div aria-hidden="true" className="pointer-events-none absolute right-8 top-28 hidden grid-cols-3 gap-3 opacity-80 md:grid">
-        <span className="h-6 w-6 bg-white/20" />
-        <span className="h-6 w-6 bg-primary-300/60" />
-        <span className="h-6 w-6" />
-        <span className="h-6 w-6" />
-        <span className="h-10 w-10 bg-secondary-500" />
-        <span className="h-6 w-6 bg-white/30" />
+    <section className="relative overflow-hidden border-b border-gray-200 bg-white pt-16">
+      {/* Square motif echoing the RECS logo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-10 top-32 hidden grid-cols-3 gap-2 md:grid lg:right-24"
+      >
+        <span className="h-8 w-8 bg-primary-100" />
+        <span className="h-8 w-8 bg-primary-500" />
+        <span className="h-8 w-8" />
+        <span className="h-8 w-8" />
+        <span className="h-8 w-8 bg-secondary-500" />
+        <span className="h-8 w-8 bg-primary-900" />
       </div>
       <div className="relative container mx-auto max-w-6xl px-4 py-24 md:py-36">
-        <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-secondary-400">{COMPANY.name}</p>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">{COMPANY.tagline}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-primary-100 md:text-xl">{COMPANY.strapline}</p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 rounded-full bg-secondary-500 px-7 py-3 font-semibold text-primary-900 transition hover:bg-secondary-400"
-          >
-            Our services <ArrowRight size={18} aria-hidden="true" />
+        <p className="eyebrow">{COMPANY.name}</p>
+        <h1 className="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-primary-900 md:text-7xl">
+          {COMPANY.tagline}
+        </h1>
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-gray-600 md:text-xl">{COMPANY.strapline}</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/services" className="btn-primary">
+            Our services <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center rounded-full border-2 border-white/70 px-7 py-3 font-semibold text-white transition hover:bg-white hover:text-primary-900"
-          >
+          <Link href="/contact" className="btn-secondary">
             Talk to us
           </Link>
         </div>
