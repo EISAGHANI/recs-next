@@ -73,6 +73,8 @@ export interface NavItem {
 
 export interface Company {
   name: string;
+  /** How quickly the team answers enquiries, shown beside the forms. */
+  replyTime: string;
   shortName: string;
   tagline: string;
   strapline: string;

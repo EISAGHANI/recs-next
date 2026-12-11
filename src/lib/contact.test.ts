@@ -78,3 +78,37 @@ describe('validateContact', () => {
     if (!r.ok) expect(r.errors.name).toBeDefined();
   });
 });
+
+describe('validateContact: organisation and type of work', () => {
+  const base = { name: 'Jane', email: 'jane@example.org', subject: 'Baseline survey', message: 'We need a baseline survey.' };
+
+  it('accepts and returns organisation and a listed type of work', () => {
+    const r = validateContact({ ...base, organisation: 'UNICEF', workType: 'Impact evaluation' });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.data.organisation).toBe('UNICEF');
+      expect(r.data.workType).toBe('Impact evaluation');
+    }
+  });
+
+  it('leaves both out when empty', () => {
+    const r = validateContact({ ...base, organisation: '', workType: '' });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.data.organisation).toBeUndefined();
+      expect(r.data.workType).toBeUndefined();
+    }
+  });
+
+  it('rejects a type of work that is not in the list', () => {
+    const r = validateContact({ ...base, workType: 'Anything' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.workType).toBeDefined();
+  });
+
+  it('rejects an over-long organisation', () => {
+    const r = validateContact({ ...base, organisation: 'x'.repeat(151) });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.organisation).toBeDefined();
+  });
+});

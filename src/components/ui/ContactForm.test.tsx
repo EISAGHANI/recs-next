@@ -59,18 +59,20 @@ describe('ContactForm', () => {
     expect(await screen.findByRole('link', { name: 'info@recs.network' })).toBeInTheDocument();
   });
 
-  it('clears form and shows persistent success message on 200', async () => {
+  it('shows a thank-you screen that persists, then lets the user send another', async () => {
     const fetchMock = mockFetch(200, { message: 'Message sent' });
     const user = userEvent.setup();
     render(<ContactForm />);
     await fillValid(user);
     await user.click(screen.getByRole('button', { name: /send message/i }));
-    expect(await screen.findByText(/sent successfully/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/full name/i)).toHaveValue('');
+    expect(await screen.findByRole('heading', { name: /thank you, jane/i })).toBeInTheDocument();
+    expect(screen.getByText(/within 2 working days/i)).toBeInTheDocument();
     const sent = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(sent).toMatchObject({ name: 'Jane Banda', website: '' });
     await new Promise((r) => setTimeout(r, 3200));
-    expect(screen.getByText(/sent successfully/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /thank you/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /send another message/i }));
+    expect(screen.getByLabelText(/full name/i)).toHaveValue('');
   }, 10_000);
 
   it('disables submit while sending', async () => {
@@ -82,7 +84,7 @@ describe('ContactForm', () => {
     await user.click(screen.getByRole('button', { name: /send message/i }));
     expect(screen.getByRole('button', { name: /sending/i })).toBeDisabled();
     resolve(new Response('{}', { status: 200 }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /send message/i })).toBeEnabled());
+    expect(await screen.findByRole('heading', { name: /thank you/i })).toBeInTheDocument();
   });
 
   it('has a hidden honeypot field', () => {

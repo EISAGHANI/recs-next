@@ -3,7 +3,7 @@ import { COMPANY } from '@/content';
 
 export default function ValuesSection() {
   return (
-    <section className="bg-gray-50 py-20 md:py-28">
+    <section className="bg-gray-50 py-14 md:py-28">
       <ul className="container mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 md:grid-cols-3">
         <li className="bento-card bg-primary-900 text-white md:col-span-2 md:row-span-2 md:p-10">
           <Compass className="mb-6 text-secondary-400" size={32} aria-hidden="true" />

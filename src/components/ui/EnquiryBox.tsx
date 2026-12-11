@@ -106,7 +106,7 @@ export default function EnquiryBox() {
         </button>
       </div>
       <div role="status" aria-live="polite" className="mt-3 text-sm">
-        {status === 'success' && <p className="text-secondary-400">Thank you. We&apos;ll be in touch soon.</p>}
+        {status === 'success' && <p className="text-secondary-400">Thank you. We&apos;ll reply {COMPANY.replyTime}.</p>}
         {status === 'invalid' && <p className="text-red-300">{errorText}</p>}
         {status === 'error' && (
           <p className="text-red-300">

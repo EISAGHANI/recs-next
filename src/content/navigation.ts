@@ -14,11 +14,12 @@ export const NAVIGATION: NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services', children: serviceLinks },
   { label: 'Sectors', href: '/sectors', children: sectorLinks },
-  { label: 'Countries', href: '/countries', children: countryLinks },
   { label: 'Team', href: '/team' },
-  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ];
+
+/** Top-level items hidden from the desktop bar because the header's "Get in touch" button covers them. */
+export const DESKTOP_HIDDEN = new Set(['/', CONTACT_PATH]);
 
 export const FOOTER_GROUPS: { title: string; links: NavItem[] }[] = [
   {
@@ -26,6 +27,7 @@ export const FOOTER_GROUPS: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'About', href: '/about' },
       { label: 'Team', href: '/team' },
+      { label: 'Where we work', href: '/countries' },
       { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/contact' },
     ],

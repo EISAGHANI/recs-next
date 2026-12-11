@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { iconFor } from '@/components/page/CardGrid';
 import { COMPANY, SECTORS, SECTORS_INTRO } from '@/content';
 import type { Sector } from '@/content/types';
@@ -5,13 +7,13 @@ import type { Sector } from '@/content/types';
 function SectorItem({ sector }: { sector: Sector }) {
   const Icon = iconFor(sector.icon);
   return (
-    <li className="flex gap-5">
+    <li className="flex items-center gap-5 sm:items-start">
       <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary-900/60 bg-primary-50 text-primary-900">
         <Icon size={22} aria-hidden="true" />
       </span>
       <div>
         <h3 className="text-lg font-semibold text-gray-900">{sector.title}</h3>
-        <p className="mt-1 leading-relaxed text-gray-600">{sector.description}</p>
+        <p className="mt-1 hidden leading-relaxed text-gray-600 sm:block">{sector.description}</p>
       </div>
     </li>
   );
@@ -22,7 +24,7 @@ export default function SectorsSection() {
   const left = SECTORS.slice(0, half);
   const right = SECTORS.slice(half);
   return (
-    <section className="border-t border-gray-200 bg-white py-20 md:py-28">
+    <section className="border-t border-gray-200 bg-white py-14 md:py-28">
       <div className="container mx-auto max-w-6xl px-4">
         <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -58,6 +60,12 @@ export default function SectorsSection() {
             ))}
           </ul>
         </div>
+        <Link
+          href="/sectors"
+          className="mt-10 inline-flex items-center gap-2 border-b border-primary-900 pb-0.5 font-semibold text-primary-900 hover:border-secondary-500"
+        >
+          Explore our sectors <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

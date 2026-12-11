@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact us"
         title="Get in touch"
-        summary="Have a study or evaluation in mind? Tell us about it and we'll respond as soon as possible."
+        summary={`Have a study or evaluation in mind? Tell us about it and we will reply ${COMPANY.replyTime}.`}
       />
 
       <section className="py-16">
@@ -32,7 +32,7 @@ export default function ContactPage() {
               <ul className="space-y-1">
                 {COMPANY.phones.map((p) => (
                   <li key={p}>
-                    <a href={telHref(p)} className="hover:text-primary-700">
+                    <a href={telHref(p)} className="inline-block py-1 hover:text-primary-700">
                       {p}
                     </a>
                   </li>
@@ -46,7 +46,7 @@ export default function ContactPage() {
               <ul className="space-y-1">
                 {COMPANY.emails.map((e) => (
                   <li key={e}>
-                    <a href={`mailto:${e}`} className="hover:text-primary-700">
+                    <a href={`mailto:${e}`} className="inline-block py-1 hover:text-primary-700">
                       {e}
                     </a>
                   </li>

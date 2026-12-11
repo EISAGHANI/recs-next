@@ -8,7 +8,7 @@ export default function AtAGlanceSection() {
   const named = PARTNERS.filter((p) => p.short).map((p) => p.short);
 
   return (
-    <section aria-labelledby="glance-title" className="bg-gray-50 py-20 md:py-28">
+    <section aria-labelledby="glance-title" className="bg-gray-50 py-14 md:py-28">
       <div className="container mx-auto max-w-6xl px-4">
         <p className="eyebrow">At a glance</p>
         <h2 id="glance-title" className="section-title mb-12 max-w-2xl">
@@ -22,7 +22,7 @@ export default function AtAGlanceSection() {
                 Quasi-experimental designs and impact evaluation
               </p>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <ul className="mt-8 hidden flex-wrap gap-2 md:flex">
               {methods.map((m) => (
                 <li key={m} className="rounded-full border border-white/25 px-3 py-1 text-sm text-primary-100">
                   {m}

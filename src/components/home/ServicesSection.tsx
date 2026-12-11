@@ -19,16 +19,16 @@ const TILE: Record<string, { color: string; tint: string; Icon: LucideIcon }> = 
   'market-research': { color: '#3a4aa8', tint: '#e7e9f6', Icon: BarChart3 },
   'social-policy-research': { color: '#8e3b8a', tint: '#f4e6f3', Icon: Users },
   'monitoring-evaluation-learning': { color: '#2e7d32', tint: '#e5f1e6', Icon: TrendingUp },
-  'research-design-impact-evaluation': { color: '#d35400', tint: '#fcebdf', Icon: Target },
+  'research-design-impact-evaluation': { color: '#b84a00', tint: '#fcebdf', Icon: Target },
   'data-collection-analysis': { color: '#c0392b', tint: '#f9e3e1', Icon: Database },
   'quality-assurance-ethics': { color: '#1f4e79', tint: '#e2e9f2', Icon: ShieldCheck },
-  'digital-surveys-data-solutions': { color: '#a67c00', tint: '#faf1dc', Icon: Smartphone },
+  'digital-surveys-data-solutions': { color: '#8a6600', tint: '#faf1dc', Icon: Smartphone },
 };
 const FALLBACK = { color: '#245a88', tint: '#eff6fc', Icon: BarChart3 };
 
 export default function ServicesSection() {
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="bg-white py-14 md:py-28">
       <div className="container mx-auto max-w-6xl px-4">
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -41,21 +41,18 @@ export default function ServicesSection() {
           {SERVICES.map((service) => {
             const { color, tint, Icon } = TILE[service.slug] ?? FALLBACK;
             return (
-              <li key={service.slug} className="flex flex-col overflow-hidden rounded-2xl">
+              <li key={service.slug} className="group relative flex flex-col overflow-hidden rounded-2xl">
                 <div className="flex min-h-32 flex-col justify-between p-5 text-white" style={{ backgroundColor: color }}>
                   <Icon size={30} strokeWidth={2.25} aria-hidden="true" />
-                  <h3 className="mt-4 text-base font-bold uppercase leading-snug tracking-wide">{service.title}</h3>
+                  <h3 className="mt-4 text-base font-bold uppercase leading-snug tracking-wide">
+                    <Link href={`/services#${service.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-white/70">
+                      {service.title}
+                    </Link>
+                  </h3>
                 </div>
-                <div className="mt-1 flex flex-1 flex-col p-5" style={{ backgroundColor: tint }}>
+                <div className="mt-1 hidden flex-1 flex-col p-5 sm:flex" style={{ backgroundColor: tint }}>
                   <p className="flex-1 text-sm leading-relaxed text-gray-700">{service.description}</p>
-                  <Link
-                    href={`/services#${service.slug}`}
-                    aria-label={`More about ${service.title}`}
-                    className="mt-4 self-end transition-transform hover:translate-x-1"
-                    style={{ color }}
-                  >
-                    <ArrowRight size={20} aria-hidden="true" />
-                  </Link>
+                  <ArrowRight size={20} aria-hidden="true" className="mt-4 self-end transition-transform group-hover:translate-x-1" style={{ color }} />
                 </div>
               </li>
             );
