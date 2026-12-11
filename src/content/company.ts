@@ -3,6 +3,7 @@ import type { Company, Partner } from './types';
 export const COMPANY: Company = {
   name: 'Research Evaluation and Consultancy Services',
   shortName: 'RECS',
+  replyTime: 'within 2 working days',
   tagline: 'Turning Evidence into Action',
   strapline:
     'Improving lives and strengthening institutions through research, evaluation, consultancy and data science.',

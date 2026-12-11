@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact us"
         title="Get in touch"
-        summary="Have a study or evaluation in mind? Tell us about it and we'll respond as soon as possible."
+        summary={`Have a study or evaluation in mind? Tell us about it and we will reply ${COMPANY.replyTime}.`}
       />
 
       <section className="py-16">

@@ -102,6 +102,8 @@ export async function sendContactEmail(msg: ContactMessage, opts: SendOptions = 
     `Name: ${msg.name ?? '—'}`,
     `Email: ${msg.email}`,
     `Phone: ${msg.phone ?? '—'}`,
+    `Organisation: ${msg.organisation ?? '—'}`,
+    `Type of work: ${msg.workType ?? '—'}`,
     `Subject: ${msg.subject}`,
     '',
     msg.message,

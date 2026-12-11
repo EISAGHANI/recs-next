@@ -1,9 +1,23 @@
 export const DEFAULT_SUBJECT = 'Website enquiry';
 
+/** Options for the contact form's "Type of work" dropdown. */
+export const WORK_TYPES = [
+  'Evaluation (baseline, midline, endline)',
+  'Impact evaluation',
+  'Research study or survey',
+  'Fieldwork and data collection',
+  'Monitoring, evaluation and learning support',
+  'Market research',
+  'Other',
+] as const;
+export type WorkType = (typeof WORK_TYPES)[number];
+
 export interface ContactMessage {
   name?: string;
   email: string;
   phone?: string;
+  organisation?: string;
+  workType?: WorkType;
   subject: string;
   message: string;
 }
@@ -18,6 +32,7 @@ export const CONTACT_LIMITS = {
   name: { min: 2, max: 100 },
   email: { max: 254 },
   phone: { max: 30 },
+  organisation: { max: 150 },
   subject: { min: 3, max: 150 },
   message: { min: 10, max: 5000 },
 } as const;
@@ -46,6 +61,8 @@ export function validateContact(input: unknown): ContactValidation {
   const name = text(raw.name);
   const email = text(raw.email);
   const phone = text(raw.phone);
+  const organisation = text(raw.organisation);
+  const workType = text(raw.workType);
   const subject = text(raw.subject);
   const message = text(raw.message);
   const honeypot = text(raw.website);
@@ -65,6 +82,14 @@ export function validateContact(input: unknown): ContactValidation {
 
   if (phone === null || (phone !== '' && (phone.length > p.max || !PHONE_RE.test(phone)))) {
     errors.phone = 'Please enter a valid phone number (digits, spaces, + ( ) - only).';
+  }
+
+  if (organisation === null || organisation.length > CONTACT_LIMITS.organisation.max) {
+    errors.organisation = `Organisation must be at most ${CONTACT_LIMITS.organisation.max} characters.`;
+  }
+
+  if (workType === null || (workType !== '' && !(WORK_TYPES as readonly string[]).includes(workType))) {
+    errors.workType = 'Please choose a type of work from the list.';
   }
 
   if (subject === null) errors.subject = 'Please enter a subject.';
@@ -87,6 +112,8 @@ export function validateContact(input: unknown): ContactValidation {
       ...(name ? { name } : {}),
       email: email!,
       ...(phone ? { phone } : {}),
+      ...(organisation ? { organisation } : {}),
+      ...(workType ? { workType: workType as WorkType } : {}),
       subject: subject || DEFAULT_SUBJECT,
       message: message!,
     },
