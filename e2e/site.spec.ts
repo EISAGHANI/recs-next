@@ -72,7 +72,8 @@ test('contact form success', async ({ page }) => {
   await page.route('**/api/contact', (route) => route.fulfill({ status: 200, json: { message: 'Message sent' } }));
   await page.goto('/contact');
   await fillContactForm(page);
-  await expect(page.locator('main').getByRole('status')).toContainText('Message sent successfully');
+  await expect(page.locator('main').getByRole('heading', { name: /thank you, jane/i })).toBeVisible();
+  await page.getByRole('button', { name: /send another message/i }).click();
   await expect(page.getByLabel('Full Name')).toHaveValue('');
 });
 
@@ -154,15 +155,12 @@ test.describe('mobile', () => {
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.locator('#mobile-menu');
     await menu.getByRole('button', { name: 'Sectors menu' }).click();
-    await menu.getByRole('button', { name: 'Countries menu' }).click();
     for (const slug of ['health', 'education', 'wash', 'climate-disaster-resilience']) {
       await expect(menu.locator(`a[href="/sectors#${slug}"]`)).toBeVisible();
     }
-    for (const slug of ['pakistan', 'kenya']) {
-      await expect(menu.locator(`a[href="/countries/${slug}"]`)).toBeVisible();
-    }
-    await menu.locator('a[href="/countries/kenya"]').click();
-    await expect(page).toHaveURL(/\/countries\/kenya$/);
+    // Countries moved to the footer ("Where we work").
+    await menu.locator('a[href="/team"]').click();
+    await expect(page).toHaveURL(/\/team$/);
     await expect(page.locator('#mobile-menu')).toHaveCount(0);
   });
 
