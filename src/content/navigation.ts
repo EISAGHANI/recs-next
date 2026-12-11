@@ -41,6 +41,9 @@ export const PRIVACY_LINK: NavItem = { label: 'Privacy Policy', href: '/privacy'
 
 /** Small developer credit in the footer's bottom-right corner. */
 export const SITE_CREDIT: { name: string; profiles: { network: 'github' | 'linkedin'; href: string }[] } = {
-  name: 'Eisa Ghani',
-  profiles: [{ network: 'github', href: 'https://github.com/EISAGHANI' }],
+  name: 'Mohammad Eisa',
+  profiles: [
+    { network: 'github', href: 'https://github.com/EISAGHANI' },
+    { network: 'linkedin', href: 'https://www.linkedin.com/in/eisabacha' },
+  ],
 };

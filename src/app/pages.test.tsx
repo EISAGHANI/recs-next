@@ -27,6 +27,10 @@ describe('pages', () => {
     const gh = screen.getByRole('link', { name: `${SITE_CREDIT.name} on GitHub` });
     expect(gh).toHaveAttribute('href', 'https://github.com/EISAGHANI');
     expect(gh).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByRole('link', { name: `${SITE_CREDIT.name} on LinkedIn` })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/eisabacha',
+    );
   });
 
   it('/services lists every service with an anchor and the impact evaluation methods', () => {

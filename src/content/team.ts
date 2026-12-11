@@ -96,6 +96,13 @@ export const TEAM: TeamMember[] = [
     education: 'MS Chemical Engineering and Technology, Beijing University of Chemical Technology',
   },
   {
+    group: 'pakistan',
+    name: 'Mohammad Eisa',
+    role: 'IT Administrator',
+    bio: 'Eisa is a software and AI engineer based in Berlin, Germany, with more than four years of experience building full-stack applications in C#/.NET and Python for companies in Pakistan and Germany. He currently works on .NET healthcare software that connects around 200 medical facilities to Germany’s national telematics infrastructure, where reliability, data protection and clean architecture are everyday requirements. He has shipped several LLM-based features to production and builds AI products such as DocuMind AI, a multi-tenant retrieval-augmented generation (RAG) platform for company documents. His skills span ASP.NET Core, FastAPI, PostgreSQL, React, Next.js and TypeScript, AI and LLM integration with OpenAI, Claude and Gemini models, and automated testing, CI/CD, Docker, Azure and AWS. A background in geology taught him to work methodically with complex data.',
+    education: 'B.S. and M.S. Geology; M.Sc. Software Engineering, Hochschule Heilbronn, Germany',
+  },
+  {
     group: 'kenya',
     name: 'Dr. Shiphrah Kuria Ndiritu',
     role: 'Public Health and Evaluation Expert',

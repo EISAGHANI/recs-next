@@ -94,10 +94,10 @@ describe('countries and team', () => {
     expect(getCountryBySlug('pakistan')?.office.city).toBe('Islamabad');
   });
 
-  it('has the founder plus 11 Pakistan and 5 Kenya team members', () => {
+  it('has the founder plus 12 Pakistan and 5 Kenya team members', () => {
     expect(teamFor('leadership').map((m) => m.name)).toEqual(['Imtiaz Ayub']);
     expect(teamFor('leadership')[0].role).toBe('Founder and CEO');
-    expect(teamFor('pakistan')).toHaveLength(11);
+    expect(teamFor('pakistan')).toHaveLength(12);
     expect(teamFor('kenya')).toHaveLength(5);
     expect(TEAM.every((m) => m.bio.length > 100)).toBe(true);
   });
