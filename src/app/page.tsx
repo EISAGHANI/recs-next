@@ -25,7 +25,9 @@ export default function Home() {
       <AboutSection />
       <ServicesSection />
       <SectorsSection />
-      <ValuesSection />
+      <div className="hidden md:block">
+        <ValuesSection />
+      </div>
       <TeamSection />
       <PartnersSection />
       <CountriesSection />

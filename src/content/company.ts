@@ -53,7 +53,7 @@ export const PARTNERS: Partner[] = [
   },
   { name: 'Palladium', wordmark: { text: 'Palladium', color: '#1f2937', sub: 'Make it possible' } },
   { name: 'Save the Children', wordmark: { text: 'Save the Children', color: '#da291c' } },
-  { name: 'Islamic Relief Worldwide', wordmark: { text: 'Islamic Relief', color: '#0077c8', sub: 'Worldwide' } },
+  { name: 'Islamic Relief Worldwide', wordmark: { text: 'Islamic Relief', color: '#006bb4', sub: 'Worldwide' } },
   { name: 'Norwegian Church Aid', wordmark: { text: 'Norwegian Church Aid', color: '#5b2a6e', sub: 'Kirkens Nødhjelp' } },
   { name: 'NIRAS International', wordmark: { text: 'NIRAS', color: '#c8102e', sub: 'International' } },
   { name: 'Plan International', wordmark: { text: 'Plan International', color: '#0072ce' } },

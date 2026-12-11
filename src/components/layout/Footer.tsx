@@ -32,7 +32,7 @@ export default function Footer() {
                 <Mail size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
                 <span className="flex flex-col">
                   {COMPANY.emails.map((e) => (
-                    <a key={e} href={`mailto:${e}`} className="hover:text-white">
+                    <a key={e} href={`mailto:${e}`} className="py-1 hover:text-white">
                       {e}
                     </a>
                   ))}
@@ -42,7 +42,7 @@ export default function Footer() {
                 <Phone size={18} className="mt-1 shrink-0 text-secondary-500" aria-hidden="true" />
                 <span className="flex flex-col">
                   {COMPANY.phones.map((p) => (
-                    <a key={p} href={telHref(p)} className="hover:text-white">
+                    <a key={p} href={telHref(p)} className="py-1 hover:text-white">
                       {p}
                     </a>
                   ))}
@@ -54,10 +54,10 @@ export default function Footer() {
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
                 <h2 className="mb-4 font-semibold">{group.title}</h2>
-                <ul className="space-y-2 text-sm">
+                <ul className="space-y-0.5 text-sm">
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="text-primary-100/70 hover:text-white">
+                      <Link href={link.href} className="inline-block py-1.5 text-primary-100/70 hover:text-white">
                         {link.label}
                       </Link>
                     </li>

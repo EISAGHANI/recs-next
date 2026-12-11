@@ -6,7 +6,7 @@ import { COMPANY } from '@/content';
 export default function AboutSection() {
   const [lead, ...rest] = COMPANY.intro;
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="bg-white py-14 md:py-28">
       <div className="container mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="eyebrow">Who we are</p>
@@ -22,7 +22,9 @@ export default function AboutSection() {
         <div className="space-y-5 text-lg leading-relaxed text-gray-600 lg:col-span-7">
           <p className="text-xl leading-relaxed text-primary-900 md:text-2xl">{lead}</p>
           {rest.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p} className="hidden md:block">
+              {p}
+            </p>
           ))}
           <Link
             href="/about"

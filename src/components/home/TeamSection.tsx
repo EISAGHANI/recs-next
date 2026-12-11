@@ -5,7 +5,7 @@ import { TEAM_INTRO, teamFor } from '@/content';
 export default function TeamSection() {
   const founder = teamFor('leadership')[0];
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="bg-white py-14 md:py-28">
       <div className="container mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-4 lg:grid-cols-2">
         <div>
           <p className="eyebrow">Our team</p>

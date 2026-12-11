@@ -2,7 +2,7 @@ import { PARTNERS } from '@/content';
 
 export default function PartnersSection({ title = 'Organisations we work with' }: { title?: string }) {
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="bg-white py-14 md:py-28">
       <div className="container mx-auto max-w-6xl px-4">
         <p className="eyebrow">Our key partners</p>
         <h2 className="section-title mb-12">{title}</h2>

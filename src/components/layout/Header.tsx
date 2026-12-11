@@ -27,13 +27,13 @@ export default function Header() {
             </span>
           </Link>
 
-          <div className="hidden xl:block">
+          <div className="hidden lg:block">
             <Navigation />
           </div>
 
           <Link
             href={CONTACT_PATH}
-            className="hidden rounded-full bg-primary-900 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700 xl:inline-block"
+            className="hidden rounded-full bg-primary-900 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700 lg:inline-block"
           >
             Get in touch
           </Link>
@@ -41,7 +41,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
-            className="p-2 text-gray-900 xl:hidden"
+            className="p-2 text-gray-900 lg:hidden"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -51,7 +51,7 @@ export default function Header() {
         </div>
 
         {isMobileMenuOpen && (
-          <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 py-2 xl:hidden">
+          <div id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-gray-200 py-2 lg:hidden">
             <Navigation isMobile onClose={() => setIsMobileMenuOpen(false)} />
           </div>
         )}

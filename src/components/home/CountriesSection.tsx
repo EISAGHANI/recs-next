@@ -4,7 +4,7 @@ import { COUNTRIES } from '@/content';
 
 export default function CountriesSection() {
   return (
-    <section className="bg-gray-50 py-20 md:py-28">
+    <section className="bg-gray-50 py-14 md:py-28">
       <div className="container mx-auto max-w-6xl px-4">
         <p className="eyebrow">Where we work</p>
         <h2 className="section-title mb-12">Two offices, one team</h2>

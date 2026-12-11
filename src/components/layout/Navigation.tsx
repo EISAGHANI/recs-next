@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
-import { NAVIGATION } from '@/content';
+import { DESKTOP_HIDDEN, NAVIGATION } from '@/content';
 import type { NavItem } from '@/content/types';
 import { cn } from '@/lib/utils';
 
@@ -104,7 +104,7 @@ export default function Navigation({ isMobile = false, onClose }: NavigationProp
   return (
     <nav aria-label="Main">
       <ul className="flex items-center gap-1">
-        {NAVIGATION.filter((item) => item.href !== '/').map((item) => (
+        {NAVIGATION.filter((item) => !DESKTOP_HIDDEN.has(item.href)).map((item) => (
           <li
             key={item.href}
             className="relative"
