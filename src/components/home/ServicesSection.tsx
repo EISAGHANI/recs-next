@@ -29,16 +29,19 @@ const FALLBACK = { color: '#245a88', tint: '#eff6fc', Icon: BarChart3 };
 export default function ServicesSection() {
   return (
     <section className="bg-white py-20 md:py-28">
-      <div className="container mx-auto max-w-7xl px-4">
-        <div className="mb-10 border-b-2 border-[#0e7c86] pb-4">
-          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">Our Services</h2>
-          <p className="mt-2 text-lg text-gray-600">{SERVICES_INTRO}</p>
+      <div className="container mx-auto max-w-6xl px-4">
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">What we do</p>
+            <h2 className="section-title">Our Services</h2>
+          </div>
+          <p className="max-w-md text-lg text-gray-600">{SERVICES_INTRO}</p>
         </div>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => {
             const { color, tint, Icon } = TILE[service.slug] ?? FALLBACK;
             return (
-              <li key={service.slug} className="flex flex-col">
+              <li key={service.slug} className="flex flex-col overflow-hidden rounded-2xl">
                 <div className="flex min-h-32 flex-col justify-between p-5 text-white" style={{ backgroundColor: color }}>
                   <Icon size={30} strokeWidth={2.25} aria-hidden="true" />
                   <h3 className="mt-4 text-base font-bold uppercase leading-snug tracking-wide">{service.title}</h3>

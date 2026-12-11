@@ -1,4 +1,5 @@
 import HeroSection from "@/components/home/HeroSection";
+import AtAGlanceSection from "@/components/home/AtAGlanceSection";
 import AboutSection from "@/components/home/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import SectorsSection from "@/components/home/SectorsSection";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <AtAGlanceSection />
       <AboutSection />
       <ServicesSection />
       <SectorsSection />

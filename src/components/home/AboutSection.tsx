@@ -7,12 +7,10 @@ export default function AboutSection() {
   const [lead, ...rest] = COMPANY.intro;
   return (
     <section className="bg-white py-20 md:py-28">
-      <div className="container mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 lg:grid-cols-5">
-        <div className="lg:col-span-2">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary-600">Who we are</p>
-          <h2 className="text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
-            Credible evidence for better decisions
-          </h2>
+      <div className="container mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="eyebrow">Who we are</p>
+          <h2 className="section-title">Credible evidence for better decisions</h2>
           <Image
             src="/recs-banner.png"
             alt="RECS logo: Research, Evaluation and Consultancy Services"
@@ -21,16 +19,16 @@ export default function AboutSection() {
             className="mt-8 h-auto w-full max-w-md"
           />
         </div>
-        <div className="space-y-5 text-lg leading-relaxed text-gray-700 lg:col-span-3">
-          <p className="text-xl text-gray-900">{lead}</p>
+        <div className="space-y-5 text-lg leading-relaxed text-gray-600 lg:col-span-7">
+          <p className="text-xl leading-relaxed text-primary-900 md:text-2xl">{lead}</p>
           {rest.map((p) => (
             <p key={p}>{p}</p>
           ))}
           <Link
             href="/about"
-            className="inline-flex items-center gap-2 font-semibold text-primary-700 hover:underline"
+            className="inline-flex items-center gap-2 border-b border-primary-900 pb-0.5 font-semibold text-primary-900 hover:border-secondary-500"
           >
-            About RECS <ArrowRight size={18} aria-hidden="true" />
+            About RECS <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

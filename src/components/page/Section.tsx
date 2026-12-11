@@ -12,9 +12,9 @@ export default function Section({
   className?: string;
 }) {
   return (
-    <section className={cn('py-16', className)}>
+    <section className={cn('py-16 md:py-24', className)}>
       <div className="container mx-auto max-w-6xl px-4">
-        {title && <h2 className="mb-8 text-3xl font-bold text-gray-900">{title}</h2>}
+        {title && <h2 className="section-title mb-10">{title}</h2>}
         {children}
       </div>
     </section>
