@@ -4,7 +4,10 @@ import ContactPage from './contact/page';
 import SectorsPage from './sectors/page';
 import ServicesPage from './services/page';
 import TeamPage from './team/page';
-import { ASSOCIATE_NETWORK, CAREERS_INTRO, COMPANY, PARTNERS, SECTORS, SERVICES, TEAM } from '@/content';
+import DocumentsPage from './documents/page';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ASSOCIATE_NETWORK, CAREERS_INTRO, COMPANY, DOCUMENTS, PARTNERS, SECTORS, SERVICES, TEAM } from '@/content';
 
 describe('pages', () => {
   it('/services lists every service with an anchor and the impact evaluation methods', () => {
@@ -29,6 +32,27 @@ describe('pages', () => {
     }
     for (const m of TEAM) expect(screen.getByRole('heading', { name: m.name })).toBeInTheDocument();
     expect(screen.getByText(ASSOCIATE_NETWORK)).toBeInTheDocument();
+  });
+
+  it('/team shows education at the foot of each card, not in the bio', () => {
+    render(<TeamPage />);
+    const withEducation = TEAM.filter((m) => m.education);
+    expect(withEducation.length).toBeGreaterThan(10);
+    expect(screen.getAllByText('Education:')).toHaveLength(withEducation.length);
+    for (const m of withEducation) expect(m.bio).not.toContain(m.education);
+  });
+
+  it('/documents groups every document with a download link to a file that exists', () => {
+    render(<DocumentsPage />);
+    for (const title of ['Company Registration', 'Policies', 'Client Recommendations']) {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    }
+    for (const d of DOCUMENTS) {
+      const link = screen.getByRole('link', { name: `Download PDF: ${d.title}` });
+      expect(link).toHaveAttribute('href', d.href);
+      expect(link).toHaveAttribute('download');
+      expect(fs.existsSync(path.resolve(__dirname, '../../public', d.href.slice(1)))).toBe(true);
+    }
   });
 
   it('/about shows the about text, vision, values, commitment and partners', () => {

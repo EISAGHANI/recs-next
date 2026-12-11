@@ -28,6 +28,7 @@ export const FOOTER_GROUPS: { title: string; links: NavItem[] }[] = [
       { label: 'About', href: '/about' },
       { label: 'Team', href: '/team' },
       { label: 'Where we work', href: '/countries' },
+      { label: 'Credentials & Documents', href: '/documents' },
       { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/contact' },
     ],

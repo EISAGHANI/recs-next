@@ -12,7 +12,7 @@ export default function TeamList({ members }: { members: TeamMember[] }) {
   return (
     <ul className="grid gap-6 md:grid-cols-2">
       {members.map((m) => (
-        <li key={m.name} className="rounded-xl border border-gray-200 bg-white p-6">
+        <li key={m.name} className="flex flex-col rounded-xl border border-gray-200 bg-white p-6">
           <div className="mb-4 flex items-center gap-4">
             <span
               aria-hidden="true"
@@ -25,7 +25,12 @@ export default function TeamList({ members }: { members: TeamMember[] }) {
               <p className="text-sm font-medium text-primary-700">{m.role}</p>
             </div>
           </div>
-          <p className="text-sm leading-relaxed text-gray-700">{m.bio}</p>
+          <p className="flex-1 text-sm leading-relaxed text-gray-700">{m.bio}</p>
+          {m.education && (
+            <p className="mt-4 border-t border-gray-100 pt-4 text-sm leading-relaxed text-gray-700">
+              <span className="font-semibold text-gray-900">Education:</span> {m.education}
+            </p>
+          )}
         </li>
       ))}
     </ul>

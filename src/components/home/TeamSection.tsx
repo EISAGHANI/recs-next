@@ -23,6 +23,11 @@ export default function TeamSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700">{founder.role}</p>
             <p className="mt-2 text-2xl font-semibold text-primary-900">{founder.name}</p>
             <p className="mt-4 leading-relaxed text-gray-600">{founder.bio}</p>
+            {founder.education && (
+              <p className="mt-6 border-t border-gray-200 pt-5 text-sm leading-relaxed text-gray-600">
+                <span className="font-semibold text-primary-900">Education:</span> {founder.education}
+              </p>
+            )}
           </figure>
         )}
       </div>

@@ -54,6 +54,8 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
+  /** Degrees and qualifications, shown at the foot of the member's card. */
+  education?: string;
   group: TeamGroup;
 }
 
@@ -90,4 +92,14 @@ export interface Company {
   emails: string[];
   phones: string[];
   offices: Office[];
+}
+
+export type DocumentGroup = 'registration' | 'policies' | 'recommendations';
+
+export interface CompanyDocument {
+  group: DocumentGroup;
+  title: string;
+  description: string;
+  /** Path under /public. */
+  href: string;
 }

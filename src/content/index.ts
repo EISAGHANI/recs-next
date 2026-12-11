@@ -2,6 +2,7 @@ import { COUNTRIES } from './countries';
 
 export * from './company';
 export * from './countries';
+export * from './documents';
 export * from './navigation';
 export * from './sectors';
 export * from './services';

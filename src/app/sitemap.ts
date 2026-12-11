@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/countries',
     ...COUNTRIES.map((c) => `/countries/${c.slug}`),
     '/team',
+    '/documents',
     '/careers',
     '/contact',
   ];

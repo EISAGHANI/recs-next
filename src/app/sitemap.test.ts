@@ -6,7 +6,7 @@ describe('sitemap', () => {
 
   it('lists exactly the public pages', () => {
     expect(urls).toEqual(
-      ['', '/about', '/services', '/sectors', '/countries', '/countries/pakistan', '/countries/kenya', '/team', '/careers', '/contact'].map(
+      ['', '/about', '/services', '/sectors', '/countries', '/countries/pakistan', '/countries/kenya', '/team', '/documents', '/careers', '/contact'].map(
         (p) => `${SITE_URL}${p}`,
       ),
     );
